@@ -1,0 +1,2750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curso Completo Spring Boot + Java Moderno</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>hljs.highlightAll());</script>
+<style>
+:root{
+  --p:#6d28d9;--pl:#ede9fe;--p2:#4c1d95;
+  --g:#059669;--gl:#d1fae5;
+  --w:#d97706;--wl:#fef3c7;
+  --r:#dc2626;--rl:#fee2e2;
+  --b:#0284c7;--bl:#e0f2fe;
+  --dk:#1e293b;--gr:#64748b;--lt:#f8fafc;--bd:#e2e8f0;
+  --font:'Segoe UI',system-ui,sans-serif;
+  --mono:'Cascadia Code','Fira Code',Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--dk);background:#fff;font-size:13.5px;line-height:1.7}
+.wrap{max-width:940px;margin:0 auto;padding:0 28px}
+@media print{
+  .no-print{display:none!important}
+  .pb{page-break-before:always}
+  body{font-size:11px}
+  pre{white-space:pre-wrap;word-break:break-word;font-size:10px}
+  a{color:inherit;text-decoration:none}
+  .cover{page-break-after:always;min-height:unset;padding:60px 40px}
+}
+/* COVER */
+.cover{
+  background:linear-gradient(135deg,#0f0a1e 0%,#1e1b4b 40%,#4c1d95 100%);
+  color:#fff;min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;padding:60px 40px;
+  position:relative;overflow:hidden;
+}
+.cover::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(109,40,217,.3) 0%,transparent 60%),
+             radial-gradient(ellipse at 70% 20%,rgba(76,29,149,.4) 0%,transparent 50%);
+}
+.cover>*{position:relative;z-index:1}
+.cover-pill{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  padding:6px 22px;border-radius:999px;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:28px;
+}
+.cover h1{font-size:52px;font-weight:900;line-height:1.05;margin-bottom:16px}
+.cover h1 em{color:#a78bfa;font-style:normal}
+.cover .sub{font-size:17px;opacity:.8;max-width:560px;margin:0 auto 36px}
+.cover-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:40px}
+.cover-tag{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  padding:5px 14px;border-radius:6px;font-size:11.5px;font-family:var(--mono);
+}
+.cover-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:680px;
+}
+.cover-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  padding:14px;border-radius:10px;text-align:left;
+}
+.cover-card strong{display:block;font-size:13px;margin-bottom:4px;color:#c4b5fd}
+.cover-card span{font-size:11px;opacity:.7;line-height:1.4}
+/* TOC */
+.toc-wrap{padding:56px 0 40px}
+.toc-h{font-size:30px;font-weight:800;color:var(--p);border-bottom:3px solid var(--p);padding-bottom:12px;margin-bottom:28px}
+.toc{list-style:none}
+.toc li{display:flex;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--bd);font-size:13px}
+.toc li.sec{font-weight:700;font-size:15px;margin-top:18px;border-bottom:2px solid var(--dk);padding-bottom:6px;background:none}
+.toc .num{font-family:var(--mono);font-size:11px;color:var(--p);font-weight:700;min-width:44px}
+.toc .nm{flex:1}
+.toc .tag{font-size:10px;background:var(--pl);color:var(--p);padding:2px 8px;border-radius:999px;margin-left:8px;white-space:nowrap}
+/* MODULE HEADER */
+.mhdr{
+  background:linear-gradient(135deg,var(--p) 0%,var(--p2) 100%);
+  color:#fff;padding:28px 32px;border-radius:14px;margin-bottom:28px;
+  position:relative;overflow:hidden;
+}
+.mhdr::after{
+  content:attr(data-n);position:absolute;right:20px;top:50%;
+  transform:translateY(-50%);font-size:90px;font-weight:900;opacity:.08;
+  font-family:var(--mono);line-height:1;
+}
+.mhdr .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.65;margin-bottom:6px}
+.mhdr h2{font-size:26px;font-weight:800;line-height:1.15;margin:0}
+/* TYPOGRAPHY */
+h2{font-size:21px;font-weight:700;color:var(--dk);margin:36px 0 12px}
+h3{font-size:16px;font-weight:700;color:var(--p);margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+h3::before{content:'▸';font-size:12px;opacity:.6}
+h4{font-size:12.5px;font-weight:700;color:var(--gr);text-transform:uppercase;letter-spacing:1px;margin:20px 0 8px}
+p{margin-bottom:13px}
+ul,ol{padding-left:22px;margin-bottom:13px}
+li{margin-bottom:5px}
+strong{color:var(--dk)}
+em.hl{color:var(--p);font-style:normal;font-weight:600}
+/* CALLOUTS */
+.box{border-left:4px solid;padding:14px 18px;border-radius:0 10px 10px 0;margin:18px 0;font-size:13px}
+.box .bt{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.box.info{border-color:var(--b);background:var(--bl)}
+.box.info .bt{color:var(--b)}
+.box.ok{border-color:var(--g);background:var(--gl)}
+.box.ok .bt{color:var(--g)}
+.box.warn{border-color:var(--w);background:var(--wl)}
+.box.warn .bt{color:var(--w)}
+.box.err{border-color:var(--r);background:var(--rl)}
+.box.err .bt{color:var(--r)}
+/* CODE */
+pre{border-radius:10px;margin:12px 0 22px;font-size:12px;overflow-x:auto;position:relative}
+code:not(pre code){background:#f1f5f9;color:#be123c;padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:11.5px}
+pre .lang{position:absolute;top:8px;right:12px;font-size:9px;opacity:.45;font-family:var(--mono);text-transform:uppercase;letter-spacing:1.5px;color:#fff;pointer-events:none}
+/* TABLES */
+.tw{overflow-x:auto;margin:16px 0 24px;border-radius:10px;border:1px solid var(--bd);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+table{width:100%;border-collapse:collapse}
+thead tr{background:var(--p);color:#fff}
+thead th{padding:11px 15px;text-align:left;font-size:12px;font-weight:600;letter-spacing:.3px}
+tbody tr:nth-child(even){background:var(--lt)}
+tbody td{padding:9px 15px;border-bottom:1px solid var(--bd);font-size:12.5px;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+td code{font-size:11px}
+/* ANALOGY BOX */
+.analogy{
+  background:linear-gradient(135deg,#fdf4ff,#fae8ff);
+  border:1px solid #e879f9;border-radius:12px;padding:18px 22px;margin:18px 0;
+}
+.analogy .at{font-weight:700;color:#a21caf;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+/* COMPARISON */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.cmp-card{border-radius:10px;padding:16px;border:2px solid}
+.cmp-card.bad{border-color:#fca5a5;background:#fff5f5}
+.cmp-card.good{border-color:#86efac;background:#f0fdf4}
+.cmp-card .ch{font-weight:700;font-size:13px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+/* FLOW */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:18px 0;font-size:12px}
+.fs{background:var(--p);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600;white-space:nowrap}
+.fa{color:var(--gr);font-size:20px;font-weight:300}
+/* BADGE */
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;vertical-align:middle}
+.bp{background:var(--pl);color:var(--p)}
+.bg{background:var(--gl);color:var(--g)}
+.bw{background:var(--wl);color:var(--w)}
+.br{background:var(--rl);color:var(--r)}
+.bb{background:var(--bl);color:var(--b)}
+/* SECTION DIVIDER */
+.sdiv{display:flex;align-items:center;gap:16px;margin:44px 0 32px;color:var(--gr);font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:700}
+.sdiv::before,.sdiv::after{content:'';flex:1;height:2px;background:linear-gradient(90deg,var(--bd),transparent)}
+/* PRINT BTN */
+.pbtn{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--p);color:#fff;border:none;border-radius:999px;
+  padding:12px 24px;font-size:13.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 20px rgba(109,40,217,.5);z-index:999;
+  transition:transform .2s,box-shadow .2s;
+}
+.pbtn:hover{transform:scale(1.05);box-shadow:0 6px 28px rgba(109,40,217,.6)}
+/* CHEATSHEET DARK */
+.cs{background:var(--dk);color:#e2e8f0;border-radius:14px;padding:26px;margin:22px 0}
+.cs h3{color:#a78bfa;margin-top:0}
+.cs h3::before{display:none}
+.csg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.csi{background:rgba(255,255,255,.05);border-radius:8px;padding:14px}
+.csi .ck{font-family:var(--mono);color:#f59e0b;font-size:12px;font-weight:700;margin-bottom:5px}
+.csi .cv{font-size:11.5px;color:#94a3b8;line-height:1.55}
+/* BEFORE/AFTER */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.ba-box{border-radius:10px;overflow:hidden;border:1px solid var(--bd)}
+.ba-lbl{padding:8px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.ba-box.before .ba-lbl{background:#fef2f2;color:#991b1b;border-bottom:1px solid #fecaca}
+.ba-box.after  .ba-lbl{background:#f0fdf4;color:#166534;border-bottom:1px solid #bbf7d0}
+.ba-box pre{margin:0;border-radius:0}
+/* STEP LIST */
+.steps{list-style:none;padding:0;counter-reset:step}
+.steps li{counter-increment:step;display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+.steps li::before{
+  content:counter(step);min-width:28px;height:28px;background:var(--p);color:#fff;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;
+}
+/* DATA TRANSFORM */
+.dt{display:grid;grid-template-columns:1fr 40px 1fr;align-items:start;gap:10px;margin:16px 0}
+.dt-arrow{display:flex;align-items:center;justify-content:center;padding-top:24px;font-size:24px;color:var(--p)}
+.dt-box{border-radius:10px;overflow:hidden;border:1px solid var(--bd)}
+.dt-lbl{padding:7px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;background:var(--lt);border-bottom:1px solid var(--bd);color:var(--gr)}
+.dt-box pre{margin:0;border-radius:0;font-size:11.5px}
+</style>
+</head>
+<body>
+<button class="pbtn no-print" onclick="window.print()">🖨 Guardar como PDF</button>
+
+<!-- ============================================================ COVER -->
+<div class="cover">
+  <div class="cover-pill">Guía Completa · Edición Para Principiantes</div>
+  <h1>Spring Boot<br><em>con Java</em></h1>
+  <p class="sub">Teoría explicada desde cero, ejemplos reales, cheatsheets y operaciones modernas de Java — todo lo que necesitas en un solo documento</p>
+  <div class="cover-tags">
+    <span class="cover-tag">Spring Boot 3.x</span>
+    <span class="cover-tag">Java 21</span>
+    <span class="cover-tag">JPA / Hibernate</span>
+    <span class="cover-tag">Relaciones</span>
+    <span class="cover-tag">Spring Security + JWT</span>
+    <span class="cover-tag">Flyway</span>
+    <span class="cover-tag">MapStruct</span>
+    <span class="cover-tag">Tests</span>
+    <span class="cover-tag">Streams / Lambdas</span>
+    <span class="cover-tag">Records</span>
+    <span class="cover-tag">Optional</span>
+  </div>
+  <div class="cover-grid">
+    <div class="cover-card"><strong>Módulos 0–6</strong><span>Fundamentos: proyecto, BD, entidades, repos, servicios, REST</span></div>
+    <div class="cover-card"><strong>Módulos 7–12</strong><span>Relaciones JPA, DTOs, errores, queries, paginación, transacciones</span></div>
+    <div class="cover-card"><strong>Módulos 13–17</strong><span>Security JWT, Flyway, MapStruct, Tests, Cache</span></div>
+    <div class="cover-card"><strong>Java Moderno</strong><span>Streams, Lambdas, Optional, Records, Pattern Matching — con antes/después</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ TOC -->
+<div class="wrap pb">
+  <div class="toc-wrap">
+    <div class="toc-h">Índice de Contenidos</div>
+    <ul class="toc">
+      <li class="sec">Fundamentos de Spring Boot</li>
+      <li><span class="num">00</span><span class="nm">¿Qué es Spring Boot? Historia y filosofía</span></li>
+      <li><span class="num">01</span><span class="nm">Crear el proyecto — Spring Initializr</span></li>
+      <li><span class="num">02</span><span class="nm">Base de datos y JPA — teoría completa</span></li>
+      <li><span class="num">03</span><span class="nm">Entidades JPA — mapear objetos Java a tablas SQL</span></li>
+      <li><span class="num">04</span><span class="nm">Repositorios — el patrón Repository</span></li>
+      <li><span class="num">05</span><span class="nm">Servicios — separación de responsabilidades</span></li>
+      <li><span class="num">06</span><span class="nm">Controladores REST — HTTP y JSON</span></li>
+      <li class="sec">Relaciones y Buenas Prácticas</li>
+      <li><span class="num">07</span><span class="nm">Relaciones JPA — @ManyToOne, @OneToMany, @ManyToMany</span><span class="tag">Clave</span></li>
+      <li><span class="num">08</span><span class="nm">DTOs — separar entidades de respuestas</span></li>
+      <li><span class="num">09</span><span class="nm">Manejo global de errores</span></li>
+      <li><span class="num">10</span><span class="nm">Validaciones con Bean Validation</span></li>
+      <li><span class="num">11</span><span class="nm">Queries avanzadas y paginación</span></li>
+      <li><span class="num">12</span><span class="nm">@Transactional — integridad de datos</span></li>
+      <li class="sec">Siguientes Pasos</li>
+      <li><span class="num">13</span><span class="nm">Spring Security + JWT — autenticación sin sesiones</span><span class="tag">Seguridad</span></li>
+      <li><span class="num">14</span><span class="nm">Flyway — migraciones versionadas de BD</span></li>
+      <li><span class="num">15</span><span class="nm">MapStruct — mapeo automático de DTOs</span></li>
+      <li><span class="num">16</span><span class="nm">Tests — @DataJpaTest, MockMvc, @SpringBootTest</span></li>
+      <li><span class="num">17</span><span class="nm">Spring Cache — @Cacheable y Redis</span></li>
+      <li class="sec">Java Moderno (Java 8–21)</li>
+      <li><span class="num">J1</span><span class="nm">Lambdas y Functional Interfaces</span></li>
+      <li><span class="num">J2</span><span class="nm">Streams — filter, map, reduce, collect y más</span><span class="tag">Esencial</span></li>
+      <li><span class="num">J3</span><span class="nm">Optional — acabar con NullPointerException</span></li>
+      <li><span class="num">J4</span><span class="nm">Records — DTOs inmutables en una línea</span></li>
+      <li><span class="num">J5</span><span class="nm">Pattern Matching y Switch Expressions</span></li>
+      <li><span class="num">J6</span><span class="nm">Collectors avanzados — groupingBy, partitioningBy</span></li>
+      <li><span class="num">J7</span><span class="nm">Comparators y ordenación</span></li>
+      <li><span class="num">J8</span><span class="nm">String moderno — text blocks, formatted, strip</span></li>
+      <li class="sec">Cheatsheets de Referencia</li>
+      <li><span class="num">CS1</span><span class="nm">Anotaciones JPA completas</span></li>
+      <li><span class="num">CS2</span><span class="nm">Relaciones — tabla comparativa</span></li>
+      <li><span class="num">CS3</span><span class="nm">Query methods keywords</span></li>
+      <li><span class="num">CS4</span><span class="nm">HTTP codes + anotaciones REST</span></li>
+      <li><span class="num">CS5</span><span class="nm">Stream operations quick reference</span></li>
+      <li><span class="num">CS6</span><span class="nm">Stack completo visual</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ M0: QUÉ ES SPRING BOOT -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="00">
+    <div class="lbl">Módulo 00 · Fundamentos</div>
+    <h2>¿Qué es Spring Boot? Historia y filosofía</h2>
+  </div>
+
+  <h3>El problema: Java empresarial era una pesadilla</h3>
+  <p>Antes de Spring, hacer una aplicación Java para empresas (Java EE) requería configurar decenas de archivos XML, servidores de aplicaciones pesados (JBoss, WebLogic), y escribir montones de código repetitivo solo para tener algo básico funcionando. Tardabas semanas en configurar lo que hoy haces en minutos.</p>
+
+  <h3>Spring Framework al rescate (2003)</h3>
+  <p><strong>Spring Framework</strong> apareció para simplificar Java empresarial. Introdujo conceptos revolucionarios como la <em class="hl">inyección de dependencias</em> y la <em class="hl">programación orientada a aspectos</em>. Pero seguía requiriendo mucha configuración manual.</p>
+
+  <div class="analogy">
+    <div class="at">🎭 Analogía</div>
+    <strong>Spring Framework</strong> es como una cocina profesional bien equipada: tienes todos los utensilios, pero tú sigues teniendo que prepararlo todo desde cero. <strong>Spring Boot</strong> es como un kit de cocina con ingredientes premedidos, recetas listas y el horno ya precalentado — solo añades tu lógica de negocio.
+  </div>
+
+  <h3>Spring Boot nace en 2014</h3>
+  <p>Spring Boot resuelve el problema de configuración de Spring con tres ideas clave:</p>
+
+  <ol>
+    <li><strong>Autoconfiguración</strong> — detecta qué tienes en el classpath y lo configura automáticamente. Si detecta H2, configura la BD. Si detecta Thymeleaf, configura las vistas.</li>
+    <li><strong>Starter dependencies</strong> — en vez de buscar 10 dependencias compatibles, añades <code>spring-boot-starter-web</code> y Spring Boot trae todo lo necesario en versiones compatibles.</li>
+    <li><strong>Servidor embebido</strong> — incluye Tomcat dentro del JAR. No necesitas instalar ni configurar ningún servidor. Ejecutas <code>java -jar tuapp.jar</code> y ya tienes un servidor web.</li>
+  </ol>
+
+  <div class="cmp">
+    <div class="cmp-card bad">
+      <div class="ch">❌ Sin Spring Boot</div>
+      <ul>
+        <li>Instalar servidor de aplicaciones (Tomcat, JBoss)</li>
+        <li>Escribir web.xml con descriptores de despliegue</li>
+        <li>Configurar datasource manualmente en XML</li>
+        <li>Resolver conflictos de versiones de dependencias</li>
+        <li>Desplegar un WAR en el servidor</li>
+        <li>Arrancar el servidor externo</li>
+      </ul>
+    </div>
+    <div class="cmp-card good">
+      <div class="ch">✅ Con Spring Boot</div>
+      <ul>
+        <li>Añadir la dependencia starter al pom.xml</li>
+        <li>Spring autoconfigura todo lo que detecta</li>
+        <li>Escribir solo la lógica de tu aplicación</li>
+        <li>Ejecutar <code>./mvnw spring-boot:run</code></li>
+        <li>¡Listo! Servidor incluido en el JAR</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>¿Qué hace @SpringBootApplication?</h3>
+  <pre><code class="language-java">@SpringBootApplication   // Esta anotación reemplaza 3 anotaciones de un golpe:
+public class App {
+    // @SpringBootConfiguration  → es una clase de configuración de Spring
+    // @EnableAutoConfiguration  → activa la autoconfiguración
+    // @ComponentScan            → escanea com.ejemplo.** en busca de @Component, @Service, etc.
+    public static void main(String[] args) {
+        SpringApplication.run(App.class, args);
+    }
+}</code></pre>
+
+  <div class="box info"><div class="bt">💡 Convention over Configuration</div>
+    Spring Boot sigue el principio de "convención sobre configuración": si sigues la estructura estándar (carpetas, nombres), Spring hace todo automáticamente. Solo configuras lo que quieres cambiar respecto al comportamiento por defecto.
+  </div>
+</div>
+
+<!-- ============================================================ M1: PROYECTO -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="01">
+    <div class="lbl">Módulo 01 · Fundamentos</div>
+    <h2>Crear el proyecto — Spring Initializr</h2>
+  </div>
+
+  <h3>start.spring.io — el generador de proyectos</h3>
+  <p>Spring Initializr es la forma oficial de crear proyectos Spring Boot. Genera la estructura de carpetas, el pom.xml con las dependencias correctas y el archivo principal ya listo.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Opción</th><th>Qué elegir</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Project</strong></td><td>Maven</td><td>El sistema de construcción más extendido en Java empresarial</td></tr>
+      <tr><td><strong>Language</strong></td><td>Java</td><td>El lenguaje del curso</td></tr>
+      <tr><td><strong>Spring Boot</strong></td><td>3.2.x o superior</td><td>La versión más reciente con soporte a largo plazo</td></tr>
+      <tr><td><strong>Java</strong></td><td>21</td><td>LTS actual. Trae Virtual Threads, Records, Pattern Matching</td></tr>
+      <tr><td><strong>Group</strong></td><td>com.tuempresa</td><td>Identificador del paquete Java (como un DNI del proyecto)</td></tr>
+      <tr><td><strong>Artifact</strong></td><td>mi-proyecto</td><td>Nombre del JAR que se genera</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Dependencias que añadir y por qué</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Dependencia</th><th>Qué hace</th><th>¿Cuándo añadirla?</th></tr></thead>
+    <tbody>
+      <tr><td><code>spring-boot-starter-web</code></td><td>Servidor Tomcat embebido + Spring MVC para crear endpoints REST</td><td>Siempre que hagas una API</td></tr>
+      <tr><td><code>spring-boot-starter-data-jpa</code></td><td>Hibernate + Spring Data para acceder a bases de datos</td><td>Cuando uses BD relacional</td></tr>
+      <tr><td><code>h2</code></td><td>Base de datos en memoria (se borra al parar la app)</td><td>Desarrollo y tests — sin instalar nada</td></tr>
+      <tr><td><code>postgresql</code></td><td>Driver para conectar con PostgreSQL</td><td>Producción</td></tr>
+      <tr><td><code>spring-boot-starter-validation</code></td><td>Validar datos de entrada con anotaciones (@NotBlank, @Email…)</td><td>Siempre que recibas datos del usuario</td></tr>
+      <tr><td><code>lombok</code></td><td>Genera getters, setters, constructores, builders… automáticamente</td><td>Casi siempre — ahorra muchísimo código</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Estructura del proyecto explicada</h3>
+  <pre><code class="language-bash">mi-proyecto/
+├── pom.xml                    ← Receta del proyecto: dependencias, versiones, plugins
+├── src/
+│   ├── main/
+│   │   ├── java/com/ejemplo/
+│   │   │   ├── App.java       ← Punto de entrada: main() que arranca Spring
+│   │   │   │
+│   │   │   ├── model/         ← Clases Java que representan tus tablas de BD
+│   │   │   │   └── Artist.java
+│   │   │   │
+│   │   │   ├── repository/    ← Interfaces que acceden a la BD (queries, CRUD)
+│   │   │   │   └── ArtistRepository.java
+│   │   │   │
+│   │   │   ├── service/       ← Lógica de negocio (reglas, validaciones, cálculos)
+│   │   │   │   └── ArtistService.java
+│   │   │   │
+│   │   │   ├── controller/    ← Endpoints HTTP que el cliente llama
+│   │   │   │   └── ArtistController.java
+│   │   │   │
+│   │   │   ├── dto/           ← Objetos para transferir datos (sin exponer la BD)
+│   │   │   │   └── ArtistDTO.java
+│   │   │   │
+│   │   │   └── exception/     ← Manejo centralizado de errores
+│   │   │       └── GlobalExceptionHandler.java
+│   │   │
+│   │   └── resources/
+│   │       ├── application.properties  ← Configuración: BD, puerto, etc.
+│   │       └── db/migration/           ← Scripts SQL de Flyway
+│   │           └── V1__schema.sql
+│   │
+│   └── test/                  ← Tests automáticos
+│       └── java/com/ejemplo/
+│           └── ArtistTest.java</code></pre>
+
+  <h3>application.properties — configuración línea a línea</h3>
+  <pre><code class="language-properties"># Puerto donde escucha la app (8080 es el defecto)
+server.port=8080
+
+# URL de la base de datos H2 en memoria
+# jdbc:h2:mem:NOMBRE — "mem" significa "en memoria" (se borra al parar)
+spring.datasource.url=jdbc:h2:mem:musicdb;DB_CLOSE_DELAY=-1
+
+# Driver que Java usa para hablar con H2
+spring.datasource.driver-class-name=org.h2.Driver
+
+# Consola web para ver la BD en el navegador: http://localhost:8080/h2-console
+spring.h2.console.enabled=true
+
+# ddl-auto: qué hace Hibernate con el schema al arrancar
+# validate = solo comprueba que las tablas existen (Flyway las crea)
+spring.jpa.hibernate.ddl-auto=validate
+
+# Imprime las queries SQL generadas por Hibernate (muy útil para debug)
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# NO uses lazy loading fuera de transacción (buena práctica)
+spring.jpa.open-in-view=false</code></pre>
+</div>
+
+<!-- ============================================================ M2: BD Y JPA -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="02">
+    <div class="lbl">Módulo 02 · Fundamentos</div>
+    <h2>Base de datos y JPA — teoría completa</h2>
+  </div>
+
+  <h3>¿Qué es una base de datos relacional?</h3>
+  <p>Una base de datos relacional organiza la información en <strong>tablas</strong> (como hojas de Excel). Cada tabla tiene <strong>columnas</strong> (campos) y <strong>filas</strong> (registros). Las tablas pueden relacionarse entre sí mediante <strong>claves foráneas</strong> (foreign keys).</p>
+
+  <pre><code class="language-sql">-- Una tabla "artists" tiene columnas: id, name, country, formed_year
+-- Cada fila es un artista diferente
+
+SELECT * FROM artists;
+-- id | name         | country | formed_year
+--  1 | Metallica    | USA     | 1981
+--  2 | Iron Maiden  | UK      | 1975
+--  3 | Megadeth     | USA     | 1983</code></pre>
+
+  <h3>¿Qué es SQL?</h3>
+  <p>SQL (Structured Query Language) es el lenguaje para hablar con bases de datos relacionales. Con SQL puedes crear tablas, insertar datos, leerlos, actualizarlos y borrarlos.</p>
+
+  <pre><code class="language-sql">-- Las 4 operaciones básicas (CRUD):
+INSERT INTO artists (name, country) VALUES ('Pantera', 'USA');  -- Create
+SELECT * FROM artists WHERE country = 'USA';                    -- Read
+UPDATE artists SET country = 'USA' WHERE name = 'Metallica';    -- Update
+DELETE FROM artists WHERE id = 5;                               -- Delete</code></pre>
+
+  <h3>¿Qué es JPA? — El problema que resuelve</h3>
+  <p>En Java, trabajamos con <strong>objetos</strong>. En la BD, trabajamos con <strong>tablas y filas</strong>. Estos son dos mundos distintos. Sin JPA, tendrías que:</p>
+  <ol>
+    <li>Escribir SQL manualmente para cada operación</li>
+    <li>Obtener los datos de la BD como ResultSet (muy tedioso)</li>
+    <li>Convertir cada fila en un objeto Java manualmente</li>
+    <li>Hacer lo mismo al revés para guardar</li>
+  </ol>
+
+  <p><strong>JPA (Java Persistence API)</strong> es una especificación (un contrato, un conjunto de reglas) que define cómo debe funcionar la conversión automática entre objetos Java y tablas SQL.</p>
+
+  <div class="analogy">
+    <div class="at">🎭 Analogía — ORM como traductor</div>
+    Imagina que tú hablas solo español (Java Objects) y la base de datos solo entiende inglés (SQL Tables). <strong>JPA/Hibernate es el traductor simultáneo</strong> que convierte automáticamente lo que dices en español al inglés para la BD, y lo que responde la BD del inglés al español para ti.
+  </div>
+
+  <h3>¿Qué es Hibernate? — JPA vs Hibernate</h3>
+  <p><strong>JPA</strong> es el "reglamento" (la especificación). <strong>Hibernate</strong> es quien implementa ese reglamento (la implementación). Spring Boot usa Hibernate por defecto.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Sin JPA/Hibernate</th><th>Con JPA/Hibernate</th></tr></thead>
+    <tbody>
+      <tr><td>Escribes SQL manualmente</td><td>Spring genera el SQL automáticamente</td></tr>
+      <tr><td>Conviertes ResultSet → Java manualmente</td><td>Hibernate lo hace solo</td></tr>
+      <tr><td>Si cambias la BD (MySQL→PostgreSQL), reescribes queries</td><td>El mismo código funciona en cualquier BD</td></tr>
+      <tr><td>Mucho código repetitivo (boilerplate)</td><td>Solo anotas tu clase con @Entity y listo</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>H2 vs PostgreSQL — ¿cuándo usar cada uno?</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>H2 en memoria</th><th>PostgreSQL</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Instalación</strong></td><td>Cero — viene en el JAR</td><td>Requiere instalar o Docker</td></tr>
+      <tr><td><strong>Datos</strong></td><td>Se pierden al parar la app</td><td>Persisten siempre</td></tr>
+      <tr><td><strong>Velocidad</strong></td><td>Muy rápido (está en RAM)</td><td>Normal (acceso a disco)</td></tr>
+      <tr><td><strong>Uso recomendado</strong></td><td>Desarrollo y tests automáticos</td><td>Producción y staging</td></tr>
+      <tr><td><strong>Consola web</strong></td><td>Sí (/h2-console)</td><td>Usa DBeaver o pgAdmin</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- ============================================================ M3: ENTIDADES -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="03">
+    <div class="lbl">Módulo 03 · Fundamentos</div>
+    <h2>Entidades JPA — mapear objetos Java a tablas SQL</h2>
+  </div>
+
+  <h3>¿Qué es una entidad?</h3>
+  <p>Una <strong>entidad JPA</strong> es una clase Java normal con la anotación <code>@Entity</code>. Hibernate la usa para saber que esa clase representa una tabla en la base de datos. Cada <strong>instancia</strong> del objeto = una <strong>fila</strong> en la tabla. Cada <strong>campo</strong> del objeto = una <strong>columna</strong>.</p>
+
+  <pre><code class="language-java">// Esto en Java:
+Artist a = new Artist();
+a.setId(1L);
+a.setName("Metallica");
+a.setCountry("USA");
+
+// Se convierte automáticamente en esto en la BD:
+// INSERT INTO artists (id, name, country) VALUES (1, 'Metallica', 'USA')
+// Y al leer:
+// SELECT * FROM artists WHERE id = 1  →  te devuelve el objeto Artist</code></pre>
+
+  <h3>Anotaciones de entidad explicadas una a una</h3>
+  <pre><code class="language-java">@Entity               // ← "Esta clase es una tabla en la BD"
+@Table(name = "artists",           // nombre de la tabla (si no la pones, usa el nombre de la clase)
+       uniqueConstraints = @UniqueConstraint(columnNames = "name"))  // restricción única
+@Data                 // Lombok: genera getters, setters, equals, hashCode, toString
+@NoArgsConstructor    // Lombok: constructor vacío — JPA lo necesita obligatoriamente
+@AllArgsConstructor   // Lombok: constructor con todos los campos
+@Builder              // Lombok: permite Artist.builder().name("x").build()
+public class Artist {
+
+    @Id                                              // Esta columna es la clave primaria
+    @GeneratedValue(strategy = GenerationType.IDENTITY)  // BD genera el valor automáticamente (autoincrement)
+    private Long id;
+
+    @Column(
+        nullable = false,    // NOT NULL en SQL
+        length = 100,        // VARCHAR(100)
+        unique = false       // permite duplicados (por defecto)
+    )
+    private String name;
+
+    @Column(length = 50)     // VARCHAR(50), nullable por defecto
+    private String country;
+
+    private Integer formedYear;    // Spring/Hibernate elige el tipo SQL apropiado (INT)
+
+    @Column(columnDefinition = "TEXT")    // SQL literal: usa TEXT en vez de VARCHAR
+    private String biography;
+
+    @Enumerated(EnumType.STRING)          // Guarda el texto del enum, no el número (¡importante!)
+    private Status status;                // Ej: guarda "ACTIVE" no "0"
+
+    @Transient                            // Este campo NO existe en la BD
+    private String tempCalculation;       // Es solo para uso en Java
+
+    public enum Status { ACTIVE, INACTIVE, DISBANDED }
+}</code></pre>
+
+  <h3>Estrategias de generación de ID</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Estrategia</th><th>Cómo funciona</th><th>Cuándo usarla</th></tr></thead>
+    <tbody>
+      <tr><td><code>IDENTITY</code></td><td>La BD autoincrementa (MySQL SERIAL, PostgreSQL SERIAL)</td><td>La más común — úsala siempre por defecto</td></tr>
+      <tr><td><code>SEQUENCE</code></td><td>Usa una secuencia de BD — más eficiente en lotes</td><td>PostgreSQL en alta carga</td></tr>
+      <tr><td><code>UUID</code></td><td>Genera un UUID aleatorio: <code>550e8400-e29b-41d4-a716-446655440000</code></td><td>APIs públicas donde no quieres exponer el conteo de registros</td></tr>
+      <tr><td><code>AUTO</code></td><td>Hibernate elige según la BD</td><td>No recomendado — comportamiento impredecible</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Lombok — por qué usarlo</h3>
+  <p>Sin Lombok, una clase con 5 campos necesita ~60 líneas de getters, setters, constructores y toString. Con Lombok, todo eso se genera automáticamente al compilar con unas pocas anotaciones.</p>
+
+  <div class="ba">
+    <div class="ba-box before">
+      <div class="ba-lbl">❌ Sin Lombok (70+ líneas)</div>
+      <pre><code class="language-java">public class Artist {
+    private Long id;
+    private String name;
+    // Constructor vacío
+    public Artist() {}
+    // Constructor completo
+    public Artist(Long id, String name) {
+        this.id = id; this.name = name;
+    }
+    // Getters
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    // Setters
+    public void setId(Long id) { this.id = id; }
+    public void setName(String n) { this.name = n; }
+    // toString, equals, hashCode...
+    // ¡50 líneas más!
+}</code></pre>
+    </div>
+    <div class="ba-box after">
+      <div class="ba-lbl">✅ Con Lombok (8 líneas)</div>
+      <pre><code class="language-java">@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Artist {
+    private Long id;
+    private String name;
+    // ¡Listo! Lombok genera todo lo demás
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="box warn"><div class="bt">⚠️ @ToString.Exclude en relaciones</div>
+    Cuando una entidad tiene relaciones (@OneToMany, @ManyToOne), el <code>toString()</code> de Lombok puede causar una recursión infinita: Artist.toString() → albums.toString() → artist.toString() → ∞. Usa <code>@ToString.Exclude</code> en los campos de relación para evitarlo.
+  </div>
+</div>
+
+<!-- ============================================================ M4: REPOSITORIOS -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="04">
+    <div class="lbl">Módulo 04 · Fundamentos</div>
+    <h2>Repositorios — el patrón Repository</h2>
+  </div>
+
+  <h3>¿Qué es el patrón Repository?</h3>
+  <p>El patrón Repository es un diseño de software que <strong>separa la lógica de acceso a datos del resto de la aplicación</strong>. En vez de que tu servicio hable directamente con la BD, el servicio habla con el repositorio, y el repositorio habla con la BD.</p>
+
+  <div class="analogy">
+    <div class="at">🎭 Analogía — El bibliotecario</div>
+    Un <strong>Repository es como un bibliotecario</strong>. Tú (el Service) le dices: "necesito todos los libros de terror" (<code>findByGenre("terror")</code>). El bibliotecario sabe dónde están, cómo buscarlos, cómo ordenarlos. Tú no necesitas saber cómo está organizada la biblioteca (la BD) ni dónde están físicamente los libros.
+  </div>
+
+  <h3>JpaRepository — herencia de métodos gratis</h3>
+  <p>Al extender <code>JpaRepository&lt;Entidad, TipoDeId&gt;</code>, heredas decenas de métodos listos para usar sin escribir nada:</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Método heredado</th><th>SQL que ejecuta</th><th>Lo que devuelve</th></tr></thead>
+    <tbody>
+      <tr><td><code>findAll()</code></td><td><code>SELECT * FROM artists</code></td><td><code>List&lt;Artist&gt;</code></td></tr>
+      <tr><td><code>findById(1L)</code></td><td><code>SELECT * FROM artists WHERE id = 1</code></td><td><code>Optional&lt;Artist&gt;</code></td></tr>
+      <tr><td><code>save(artist)</code></td><td>INSERT si es nuevo, UPDATE si ya existe</td><td><code>Artist</code> guardado</td></tr>
+      <tr><td><code>deleteById(1L)</code></td><td><code>DELETE FROM artists WHERE id = 1</code></td><td><code>void</code></td></tr>
+      <tr><td><code>count()</code></td><td><code>SELECT COUNT(*) FROM artists</code></td><td><code>long</code></td></tr>
+      <tr><td><code>existsById(1L)</code></td><td><code>SELECT EXISTS(SELECT 1 FROM artists WHERE id=1)</code></td><td><code>boolean</code></td></tr>
+      <tr><td><code>findAll(pageable)</code></td><td>SELECT con LIMIT y OFFSET</td><td><code>Page&lt;Artist&gt;</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Query methods — magia por nombre del método</h3>
+  <p>Spring Data analiza el nombre del método y <strong>genera el SQL automáticamente</strong>. No escribes SQL, solo nombras el método según lo que quieres buscar:</p>
+
+  <pre><code class="language-java">@Repository
+public interface ArtistRepository extends JpaRepository&lt;Artist, Long&gt; {
+
+    // Spring lee: "findBy" + "Country" → genera: WHERE country = ?
+    List&lt;Artist&gt; findByCountry(String country);
+
+    // "findBy" + "Name" + "ContainingIgnoreCase" → WHERE UPPER(name) LIKE '%?%'
+    List&lt;Artist&gt; findByNameContainingIgnoreCase(String name);
+
+    // "findBy" + "Country" + "And" + "FormedYearGreaterThan" → WHERE country=? AND formed_year > ?
+    List&lt;Artist&gt; findByCountryAndFormedYearGreaterThan(String country, Integer year);
+
+    // "existsBy" → SELECT EXISTS(... WHERE name = ?)
+    boolean existsByName(String name);
+
+    // "countBy" → SELECT COUNT(*) WHERE country = ?
+    long countByCountry(String country);
+
+    // "deleteBy" → DELETE WHERE country = ?
+    void deleteByCountry(String country);
+
+    // Ordenación: "OrderBy" + campo + "Asc/Desc"
+    List&lt;Artist&gt; findByCountryOrderByNameAsc(String country);
+}</code></pre>
+
+  <h3>@Query — cuando el nombre del método no es suficiente</h3>
+  <p><strong>JPQL</strong> es como SQL pero hablas con objetos Java en vez de tablas SQL. En vez de <code>SELECT * FROM artists</code> escribes <code>SELECT a FROM Artist a</code> (con mayúscula, es el nombre de la clase).</p>
+
+  <pre><code class="language-java">// JPQL — usa nombres de CLASES y CAMPOS Java, no tablas ni columnas
+@Query("SELECT a FROM Artist a WHERE a.country = :country ORDER BY a.name ASC")
+List&lt;Artist&gt; findByCountrySorted(@Param("country") String country);
+
+// JOIN FETCH — trae los álbumes en la misma query para evitar el problema N+1
+@Query("SELECT a FROM Artist a LEFT JOIN FETCH a.albums WHERE a.id = :id")
+Optional&lt;Artist&gt; findByIdWithAlbums(@Param("id") Long id);
+
+// SQL NATIVO — cuando necesitas SQL específico de tu BD
+@Query(value = "SELECT * FROM artists WHERE formed_year BETWEEN :from AND :to",
+       nativeQuery = true)
+List&lt;Artist&gt; findByDecade(@Param("from") int from, @Param("to") int to);</code></pre>
+
+  <h3>El problema N+1 — el error más común</h3>
+  <p>Supón que cargas 10 artistas y luego accedes a los álbumes de cada uno. Con <code>FetchType.LAZY</code>, Hibernate hará 1 query para los artistas + 10 queries para los álbumes = 11 queries. Esto es el <strong>problema N+1</strong>.</p>
+
+  <pre><code class="language-java">// ❌ MAL — genera N+1 queries
+List&lt;Artist&gt; artists = artistRepo.findAll();  // Query 1
+for (Artist a : artists) {
+    System.out.println(a.getAlbums().size());  // Query 2, 3, 4... N
+}
+
+// ✅ BIEN — una sola query con JOIN FETCH
+@Query("SELECT a FROM Artist a LEFT JOIN FETCH a.albums")
+List&lt;Artist&gt; findAllWithAlbums();</code></pre>
+</div>
+
+<!-- ============================================================ M5: SERVICIOS -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="05">
+    <div class="lbl">Módulo 05 · Fundamentos</div>
+    <h2>Servicios — separación de responsabilidades</h2>
+  </div>
+
+  <h3>¿Por qué existe la capa Service?</h3>
+  <p>El principio de <strong>Responsabilidad Única (SRP)</strong> dice que cada clase debe tener una sola razón para cambiar. Si mezclas la lógica de negocio en el controlador, ese controlador sabe demasiadas cosas y se vuelve imposible de mantener y testear.</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Capa</th><th>Responsabilidad</th><th>Lo que NO debe hacer</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Controller</strong></td><td>Recibir HTTP, devolver respuesta</td><td>Lógica de negocio, acceso a BD</td></tr>
+      <tr><td><strong>Service</strong></td><td>Lógica de negocio, reglas, validaciones</td><td>Saber de HTTP, saber de SQL</td></tr>
+      <tr><td><strong>Repository</strong></td><td>Acceso a datos, queries</td><td>Lógica de negocio</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="analogy">
+    <div class="at">🎭 Analogía — El restaurante</div>
+    <strong>Controller = Camarero</strong>: toma el pedido del cliente y trae la comida.<br>
+    <strong>Service = Chef</strong>: sabe las recetas, combina ingredientes, aplica las técnicas.<br>
+    <strong>Repository = Despensa/Nevera</strong>: guarda y recupera los ingredientes (datos).
+  </div>
+
+  <h3>Inyección de dependencias — ¿qué es?</h3>
+  <p>La inyección de dependencias (DI) es que <strong>Spring crea los objetos por ti y los "inyecta" donde los necesites</strong>. No tienes que hacer <code>new ArtistRepository()</code>; Spring lo hace y te lo da.</p>
+
+  <div class="ba">
+    <div class="ba-box before">
+      <div class="ba-lbl">❌ Sin inyección de dependencias</div>
+      <pre><code class="language-java">public class ArtistService {
+    // Tú creas el objeto manualmente
+    private ArtistRepository repo = new ArtistRepositoryImpl();
+    // Problema: acoplamiento fuerte, difícil de testear
+}</code></pre>
+    </div>
+    <div class="ba-box after">
+      <div class="ba-lbl">✅ Con inyección (Spring lo gestiona)</div>
+      <pre><code class="language-java">@Service
+@RequiredArgsConstructor  // Lombok crea constructor con los final
+public class ArtistService {
+    private final ArtistRepository repo;
+    // Spring crea el ArtistRepository y lo pasa aquí
+    // Fácil de testear: puedes pasar un mock
+}</code></pre>
+    </div>
+  </div>
+
+  <h3>Ejemplo completo de servicio con lógica real</h3>
+  <pre><code class="language-java">@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)   // Todas las operaciones son solo lectura por defecto
+public class ArtistService {
+
+    private final ArtistRepository artistRepository;
+
+    // Buscar todos — readOnly (heredado de la clase)
+    public List&lt;Artist&gt; findAll() {
+        return artistRepository.findAll();
+    }
+
+    // Buscar por ID — lanza excepción si no existe (nunca devuelve null)
+    public Artist findById(Long id) {
+        return artistRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Artista no encontrado con id: " + id));
+    }
+
+    // Crear con validación de negocio — readOnly=false porque escribe
+    @Transactional
+    public Artist create(CreateArtistRequest request) {
+        // Regla de negocio: no pueden existir dos artistas con el mismo nombre
+        if (artistRepository.existsByName(request.getName())) {
+            throw new RuntimeException("Ya existe un artista llamado: " + request.getName());
+        }
+        Artist artist = Artist.builder()
+            .name(request.getName())
+            .country(request.getCountry())
+            .formedYear(request.getFormedYear())
+            .build();
+        return artistRepository.save(artist);
+    }
+
+    @Transactional
+    public Artist update(Long id, CreateArtistRequest request) {
+        Artist existing = findById(id);   // Lanza excepción si no existe
+        existing.setName(request.getName());
+        existing.setCountry(request.getCountry());
+        existing.setFormedYear(request.getFormedYear());
+        return artistRepository.save(existing);   // JPA detecta los cambios y hace UPDATE
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        findById(id);   // Verificamos que existe antes de borrar
+        artistRepository.deleteById(id);
+    }
+}</code></pre>
+</div>
+
+<!-- ============================================================ M6: CONTROLADORES -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="06">
+    <div class="lbl">Módulo 06 · Fundamentos</div>
+    <h2>Controladores REST — HTTP y JSON</h2>
+  </div>
+
+  <h3>¿Qué es REST?</h3>
+  <p>REST (Representational State Transfer) es un conjunto de convenciones para diseñar APIs web. No es un protocolo ni un estándar, sino un estilo de arquitectura. Las APIs REST usan <strong>HTTP como protocolo</strong> y <strong>JSON como formato de datos</strong>.</p>
+
+  <h3>Los verbos HTTP — qué acción hacer</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Verbo</th><th>Acción</th><th>Ejemplo</th><th>¿Body?</th><th>¿Idempotente?</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge bb">GET</span></td><td>Leer datos</td><td><code>GET /api/artists</code></td><td>No</td><td>Sí — siempre devuelve lo mismo</td></tr>
+      <tr><td><span class="badge bg">POST</span></td><td>Crear recurso</td><td><code>POST /api/artists</code></td><td>Sí</td><td>No — cada llamada crea uno nuevo</td></tr>
+      <tr><td><span class="badge bw">PUT</span></td><td>Reemplazar recurso completo</td><td><code>PUT /api/artists/1</code></td><td>Sí</td><td>Sí</td></tr>
+      <tr><td><span class="badge bw">PATCH</span></td><td>Actualización parcial</td><td><code>PATCH /api/artists/1</code></td><td>Sí</td><td>No necesariamente</td></tr>
+      <tr><td><span class="badge br">DELETE</span></td><td>Borrar recurso</td><td><code>DELETE /api/artists/1</code></td><td>No</td><td>Sí</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>@PathVariable vs @RequestParam vs @RequestBody</h3>
+  <pre><code class="language-java">@RestController
+@RequestMapping("/api/artists")
+@RequiredArgsConstructor
+public class ArtistController {
+
+    private final ArtistService artistService;
+
+    // GET /api/artists/42  →  @PathVariable lee "42" de la URL
+    @GetMapping("/{id}")
+    public Artist getById(@PathVariable Long id) {
+        return artistService.findById(id);
+    }
+
+    // GET /api/artists/search?name=metal&country=USA
+    // @RequestParam lee parámetros de la query string
+    @GetMapping("/search")
+    public List&lt;Artist&gt; search(
+            @RequestParam String name,
+            @RequestParam(required = false) String country) {  // optional
+        return artistService.searchByName(name, country);
+    }
+
+    // POST /api/artists  con body JSON: {"name":"Pantera","country":"USA"}
+    // @RequestBody convierte el JSON en el objeto Java
+    @PostMapping
+    public ResponseEntity&lt;Artist&gt; create(@Valid @RequestBody CreateArtistRequest request) {
+        Artist saved = artistService.create(request);
+        return ResponseEntity
+            .status(201)   // 201 Created (no 200 OK — el recurso fue creado, no solo leído)
+            .body(saved);
+    }
+
+    @PutMapping("/{id}")
+    public Artist update(@PathVariable Long id, @Valid @RequestBody CreateArtistRequest req) {
+        return artistService.update(id, req);
+    }
+
+    // DELETE devuelve 204 No Content (éxito, pero sin cuerpo en la respuesta)
+    @DeleteMapping("/{id}")
+    public ResponseEntity&lt;Void&gt; delete(@PathVariable Long id) {
+        artistService.delete(id);
+        return ResponseEntity.noContent().build();   // HTTP 204
+    }
+}</code></pre>
+
+  <h3>ResponseEntity — control total de la respuesta</h3>
+  <pre><code class="language-java">// Sin ResponseEntity → siempre devuelve 200 OK
+@GetMapping("/{id}")
+public Artist getById(@PathVariable Long id) {
+    return artistService.findById(id);  // Spring serializa a JSON con 200
+}
+
+// Con ResponseEntity → tú controlas el código de estado y las cabeceras
+@GetMapping("/{id}")
+public ResponseEntity&lt;Artist&gt; getById(@PathVariable Long id) {
+    return ResponseEntity.ok(artistService.findById(id));  // 200 explícito
+
+    // Otros ejemplos:
+    // ResponseEntity.status(201).body(saved)   → 201 Created
+    // ResponseEntity.noContent().build()       → 204 No Content
+    // ResponseEntity.notFound().build()        → 404 Not Found
+    // ResponseEntity.badRequest().body(error)  → 400 Bad Request
+}</code></pre>
+</div>
+
+<!-- ============================================================ M7: RELACIONES -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="07">
+    <div class="lbl">Módulo 07 · Relaciones JPA</div>
+    <h2>Relaciones JPA — @ManyToOne, @OneToMany, @ManyToMany</h2>
+  </div>
+
+  <h3>¿Qué son las relaciones en BD?</h3>
+  <p>En una BD relacional, las tablas se conectan entre sí mediante <strong>claves foráneas (FK)</strong>. Una FK es una columna cuyo valor hace referencia al ID de una fila en otra tabla. Por ejemplo, la tabla <code>albums</code> tiene una columna <code>artist_id</code> que apunta al <code>id</code> de la tabla <code>artists</code>.</p>
+
+  <pre><code class="language-sql">-- artists: id=1, name='Metallica'
+-- albums: id=5, title='Master of Puppets', artist_id=1  ← FK apunta a Metallica</code></pre>
+
+  <h3>@ManyToOne — el tipo más común</h3>
+  <p>Un artista tiene muchos álbumes. Desde el punto de vista del álbum: <em>Muchos álbumes → Uno artista</em>. La <strong>FK siempre está en el lado "Muchos"</strong> (la tabla albums tiene artist_id).</p>
+
+  <pre><code class="language-java">// Album.java — ESTE tiene la FK en su tabla (album_id en tabla albums)
+@ManyToOne(fetch = FetchType.LAZY)   // LAZY = carga el artista solo cuando lo pides
+@JoinColumn(name = "artist_id",      // nombre de la columna FK en la BD
+            nullable = false)        // todo álbum debe tener artista
+@ToString.Exclude                    // ← evita recursión infinita en Lombok toString
+private Artist artist;
+
+// Artist.java — lado inverso (NO tiene FK aquí)
+@OneToMany(
+    mappedBy = "artist",      // "artist" = nombre del campo en Album que tiene la FK
+    cascade = CascadeType.ALL, // al guardar/borrar Artist, también guarda/borra sus Albums
+    orphanRemoval = true       // si quitas un album de la lista, se borra de la BD
+)
+@ToString.Exclude
+@Builder.Default
+private List&lt;Album&gt; albums = new ArrayList&lt;&gt;();</code></pre>
+
+  <h3>FetchType.LAZY vs EAGER — decisión importante</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>LAZY (Perezoso)</th><th>EAGER (Ansioso)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cuándo carga los datos</strong></td><td>Solo cuando accedes al campo</td><td>Siempre, junto con la entidad principal</td></tr>
+      <tr><td><strong>Performance</strong></td><td>Mejor — no carga lo que no necesitas</td><td>Peor — siempre carga todo</td></tr>
+      <tr><td><strong>Por defecto en</strong></td><td>@OneToMany, @ManyToMany</td><td>@ManyToOne, @OneToOne</td></tr>
+      <tr><td><strong>Recomendación</strong></td><td>Úsalo siempre en colecciones</td><td>Evita en colecciones grandes</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>cascade — qué operaciones se propagan</h3>
+  <pre><code class="language-java">// Con CascadeType.ALL:
+Artist artist = new Artist("Metallica");
+Album album = new Album("Master of Puppets");
+artist.getAlbums().add(album);
+album.setArtist(artist);
+artistRepository.save(artist);   // ← también guarda el album automáticamente
+
+// Con orphanRemoval = true:
+artist.getAlbums().remove(album);  // ← al guardar artist, también borra el album de la BD
+artistRepository.save(artist);</code></pre>
+
+  <h3>@OneToOne — perfil de artista</h3>
+  <pre><code class="language-java">// ArtistProfile.java — ESTE tiene la FK (tiene artist_id en su tabla)
+@OneToOne(fetch = FetchType.LAZY)
+@JoinColumn(name = "artist_id", unique = true)  // unique garantiza que es 1 a 1
+private Artist artist;
+
+// Artist.java — lado inverso
+@OneToOne(mappedBy = "artist", cascade = CascadeType.ALL, orphanRemoval = true)
+@ToString.Exclude
+private ArtistProfile profile;</code></pre>
+
+  <h3>@ManyToMany — canciones y géneros</h3>
+  <p>Una canción puede tener varios géneros (Thrash, Speed). Un género tiene muchas canciones. En la BD esto requiere una <strong>tabla intermedia</strong> que guarda los pares (song_id, genre_id).</p>
+
+  <pre><code class="language-java">// Song.java — DUEÑO de la relación (define @JoinTable)
+@ManyToMany
+@JoinTable(
+    name = "song_genres",                          // nombre de la tabla intermedia
+    joinColumns = @JoinColumn(name = "song_id"),   // FK hacia esta entidad
+    inverseJoinColumns = @JoinColumn(name = "genre_id")  // FK hacia la otra
+)
+@ToString.Exclude
+@Builder.Default
+private Set&lt;Genre&gt; genres = new HashSet&lt;&gt;();  // Set evita duplicados
+
+// Métodos helper para mantener coherencia en ambos lados
+public void addGenre(Genre genre) {
+    this.genres.add(genre);
+    genre.getSongs().add(this);   // actualiza AMBOS lados de la relación
+}
+
+public void removeGenre(Genre genre) {
+    this.genres.remove(genre);
+    genre.getSongs().remove(this);
+}
+
+// Genre.java — lado inverso
+@ManyToMany(mappedBy = "genres")
+@ToString.Exclude
+private Set&lt;Song&gt; songs = new HashSet&lt;&gt;();</code></pre>
+
+  <h3>El schema que generan estas relaciones</h3>
+  <pre><code class="language-sql">-- @ManyToOne: la FK está en albums
+CREATE TABLE albums (
+    id          BIGINT PRIMARY KEY,
+    title       VARCHAR(200),
+    artist_id   BIGINT REFERENCES artists(id)   ← la FK
+);
+
+-- @OneToOne: la FK está en artist_profiles (con UNIQUE)
+CREATE TABLE artist_profiles (
+    id        BIGINT PRIMARY KEY,
+    biography TEXT,
+    artist_id BIGINT UNIQUE REFERENCES artists(id)  ← FK + UNIQUE
+);
+
+-- @ManyToMany: tabla intermedia
+CREATE TABLE song_genres (
+    song_id   BIGINT REFERENCES songs(id),
+    genre_id  BIGINT REFERENCES genres(id),
+    PRIMARY KEY (song_id, genre_id)   ← clave primaria compuesta
+);</code></pre>
+
+  <div class="box err"><div class="bt">🚫 Problema de referencias circulares en JSON</div>
+    Si Spring serializa un Artist que tiene Albums, y cada Album tiene Artist, Jackson entraría en un bucle infinito. Solución: usa DTOs (Módulo 08) para la respuesta — nunca devuelvas entidades JPA directamente desde los controllers.
+  </div>
+</div>
+
+<!-- ============================================================ M8: DTOs -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="08">
+    <div class="lbl">Módulo 08 · Buenas Prácticas</div>
+    <h2>DTOs — separar la BD de la respuesta</h2>
+  </div>
+
+  <h3>¿Qué es un DTO y por qué existe?</h3>
+  <p>Un DTO (Data Transfer Object) es una clase Java <strong>simple, sin lógica</strong>, que define exactamente qué datos se envían o reciben en una operación concreta. No tiene anotaciones JPA, no tiene relaciones, no tiene lógica de negocio.</p>
+
+  <p>Sin DTOs, devolverías la entidad JPA directamente. Esto tiene varios problemas graves:</p>
+  <ul>
+    <li><strong>Expones datos internos</strong> — contraseñas hasheadas, IDs internos, timestamps de auditoría que el cliente no debería ver</li>
+    <li><strong>Referencias circulares</strong> — Artist → Albums → Artist → ∞ (Jackson no puede serializar)</li>
+    <li><strong>Cambios de BD afectan a la API</strong> — si renombras una columna, cambias la respuesta que reciben los clientes</li>
+    <li><strong>Lazy loading fuera de transacción</strong> — Hibernate puede lanzar LazyInitializationException al serializar</li>
+  </ul>
+
+  <pre><code class="language-java">// ❌ MAL — devolver entidad directamente
+@GetMapping("/{id}")
+public Artist getById(@PathVariable Long id) {
+    return artistService.findById(id);
+    // Problema: devuelve contraseñas, puede tener referencias circulares,
+    // la structure del JSON cambia si cambias la BD
+}
+
+// ✅ BIEN — devolver DTO
+@GetMapping("/{id}")
+public ArtistDTO getById(@PathVariable Long id) {
+    Artist artist = artistService.findById(id);
+    return artistService.toDTO(artist);
+    // Solo devuelves exactamente lo que el cliente necesita ver
+}</code></pre>
+
+  <h3>Request DTO vs Response DTO</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Request DTO</th><th>Response DTO</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Dirección</strong></td><td>Cliente → Servidor (en @RequestBody)</td><td>Servidor → Cliente (en @GetMapping, etc.)</td></tr>
+      <tr><td><strong>Contiene</strong></td><td>Solo lo que el cliente puede enviar</td><td>Solo lo que el cliente necesita ver</td></tr>
+      <tr><td><strong>Validaciones</strong></td><td>Sí (@NotBlank, @Email…)</td><td>No — los datos ya están validados</td></tr>
+      <tr><td><strong>Ejemplo</strong></td><td><code>CreateArtistRequest</code></td><td><code>ArtistDTO</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code class="language-java">// REQUEST DTO — lo que el cliente envía
+@Data
+public class CreateArtistRequest {
+    @NotBlank(message = "El nombre es obligatorio")
+    @Size(max = 100)
+    private String name;
+
+    @Min(1900) @Max(2030)
+    private Integer formedYear;
+    // No incluimos: id (lo genera la BD), createdAt (lo pone el servidor)
+}
+
+// RESPONSE DTO — lo que el servidor devuelve
+@Data @Builder @NoArgsConstructor @AllArgsConstructor
+public class ArtistDTO {
+    private Long id;
+    private String name;
+    private String country;
+    private Integer formedYear;
+    private int albumCount;    // campo calculado, no existe en la entidad
+    // No incluimos: password, internalNotes, auditFields
+}
+
+// Conversión en el Service
+public ArtistDTO toDTO(Artist artist) {
+    return ArtistDTO.builder()
+        .id(artist.getId())
+        .name(artist.getName())
+        .country(artist.getCountry())
+        .formedYear(artist.getFormedYear())
+        .albumCount(artist.getAlbums().size())
+        .build();
+}</code></pre>
+</div>
+
+<!-- ============================================================ M9: ERRORES -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="09">
+    <div class="lbl">Módulo 09 · Buenas Prácticas</div>
+    <h2>Manejo global de errores</h2>
+  </div>
+
+  <h3>El problema sin manejo centralizado</h3>
+  <p>Si en tu servicio lanzas una excepción y no la capturas, Spring devuelve un error feo con stack trace o un JSON genérico de Whitelabel Error. Para el cliente (frontend, móvil) esto es inútil. Necesitas devolver respuestas de error claras, con el código HTTP correcto y un mensaje útil.</p>
+
+  <h3>@RestControllerAdvice — el manejador global</h3>
+  <p><code>@RestControllerAdvice</code> es una clase especial que intercepta todas las excepciones lanzadas en cualquier controlador. En vez de poner try-catch en cada método, defines UN SOLO LUGAR donde se manejan todos los errores.</p>
+
+  <pre><code class="language-java">// exception/ResourceNotFoundException.java — excepción personalizada
+public class ResourceNotFoundException extends RuntimeException {
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
+}
+
+// exception/GlobalExceptionHandler.java
+@RestControllerAdvice  // ← intercepta excepciones de TODOS los controllers
+public class GlobalExceptionHandler {
+
+    // Captura nuestra excepción personalizada → devuelve 404
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleNotFound(ResourceNotFoundException ex) {
+        return ResponseEntity.status(404).body(
+            new ErrorResponse(404, ex.getMessage(), LocalDateTime.now())
+        );
+    }
+
+    // Errores de validación (@Valid falla) → devuelve 400 con detalles por campo
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; handleValidation(MethodArgumentNotValidException ex) {
+        Map&lt;String, String&gt; fieldErrors = new HashMap&lt;&gt;();
+        ex.getBindingResult().getFieldErrors().forEach(e ->
+            fieldErrors.put(e.getField(), e.getDefaultMessage())
+        );
+        return ResponseEntity.badRequest().body(Map.of(
+            "status", 400,
+            "error", "Error de validación",
+            "fields", fieldErrors,
+            "timestamp", LocalDateTime.now()
+        ));
+    }
+
+    // Reglas de negocio violadas → 409 Conflict
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleConflict(IllegalStateException ex) {
+        return ResponseEntity.status(409).body(
+            new ErrorResponse(409, ex.getMessage(), LocalDateTime.now())
+        );
+    }
+
+    // Cualquier otro error inesperado → 500 (no exponemos detalles internos)
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity&lt;ErrorResponse&gt; handleGeneral(Exception ex) {
+        return ResponseEntity.status(500).body(
+            new ErrorResponse(500, "Error interno del servidor", LocalDateTime.now())
+        );
+    }
+}
+
+// DTO de respuesta de error
+@Data @AllArgsConstructor
+public class ErrorResponse {
+    private int status;
+    private String error;
+    private LocalDateTime timestamp;
+}</code></pre>
+
+  <h3>Estructura de error estandarizada</h3>
+  <pre><code class="language-json">// 404 Not Found
+{ "status": 404, "error": "Artista no encontrado con id: 99", "timestamp": "2025-01-15T10:30:00" }
+
+// 400 Validation Error
+{
+  "status": 400,
+  "error": "Error de validación",
+  "fields": {
+    "name": "El nombre es obligatorio",
+    "formedYear": "Año debe ser mayor a 1900"
+  }
+}
+
+// 500 Internal Error (no exponemos el stack trace al cliente)
+{ "status": 500, "error": "Error interno del servidor", "timestamp": "2025-01-15T10:30:05" }</code></pre>
+</div>
+
+<!-- ============================================================ M10: VALIDACIONES -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="10">
+    <div class="lbl">Módulo 10 · Buenas Prácticas</div>
+    <h2>Validaciones con Bean Validation</h2>
+  </div>
+
+  <h3>¿Dónde y cuándo validar?</h3>
+  <p>Valida siempre en el <strong>borde de tu sistema</strong>: en los Request DTOs cuando recibes datos del exterior. No valides en las entidades JPA (eso confunde las responsabilidades) ni en los servicios si no es necesario.</p>
+
+  <h3>Todas las anotaciones de validación</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Anotación</th><th>Valida</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><code>@NotNull</code></td><td>El campo no es null</td><td>Cualquier objeto</td></tr>
+      <tr><td><code>@NotBlank</code></td><td>String no es null, vacío ni solo espacios</td><td><code>@NotBlank String name</code></td></tr>
+      <tr><td><code>@NotEmpty</code></td><td>No null y no vacío (pero puede ser " ")</td><td><code>@NotEmpty List&lt;?&gt; items</code></td></tr>
+      <tr><td><code>@Size(min,max)</code></td><td>Longitud de String o tamaño de colección</td><td><code>@Size(min=3,max=100)</code></td></tr>
+      <tr><td><code>@Min(value)</code></td><td>Número >= value</td><td><code>@Min(1900) Integer year</code></td></tr>
+      <tr><td><code>@Max(value)</code></td><td>Número <= value</td><td><code>@Max(2030) Integer year</code></td></tr>
+      <tr><td><code>@Positive</code></td><td>Número > 0</td><td><code>@Positive int quantity</code></td></tr>
+      <tr><td><code>@PositiveOrZero</code></td><td>Número >= 0</td><td><code>@PositiveOrZero int stock</code></td></tr>
+      <tr><td><code>@Email</code></td><td>Formato de email válido</td><td><code>@Email String email</code></td></tr>
+      <tr><td><code>@Pattern(regexp)</code></td><td>Expresión regular</td><td><code>@Pattern(regexp="^[A-Z]{2}$")</code></td></tr>
+      <tr><td><code>@Past</code></td><td>Fecha en el pasado</td><td><code>@Past LocalDate birthDate</code></td></tr>
+      <tr><td><code>@Future</code></td><td>Fecha en el futuro</td><td><code>@Future LocalDate eventDate</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code class="language-java">@Data
+public class CreateArtistRequest {
+
+    @NotBlank(message = "El nombre es obligatorio")
+    @Size(min = 2, max = 100, message = "El nombre debe tener entre 2 y 100 caracteres")
+    private String name;
+
+    @Size(max = 50, message = "El país no puede superar 50 caracteres")
+    private String country;
+
+    @Min(value = 1900, message = "El año de formación debe ser posterior a 1900")
+    @Max(value = 2030, message = "El año de formación no puede ser futuro")
+    private Integer formedYear;
+
+    @Email(message = "El email no tiene un formato válido")
+    private String contactEmail;
+
+    @NotEmpty(message = "Debe incluir al menos un género")
+    private List&lt;Long&gt; genreIds;
+}
+
+// En el controlador, activa las validaciones con @Valid:
+@PostMapping
+public ResponseEntity&lt;ArtistDTO&gt; create(@Valid @RequestBody CreateArtistRequest request) {
+    // Si la validación falla, Spring lanza MethodArgumentNotValidException
+    // que nuestro GlobalExceptionHandler captura y devuelve 400
+    return ResponseEntity.status(201).body(artistService.create(request));
+}</code></pre>
+</div>
+
+<!-- ============================================================ M11: QUERIES -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="11">
+    <div class="lbl">Módulo 11 · Buenas Prácticas</div>
+    <h2>Queries avanzadas y paginación</h2>
+  </div>
+
+  <h3>JPQL — SQL orientado a objetos</h3>
+  <p>JPQL usa nombres de <strong>clases y campos Java</strong>, no nombres de tablas y columnas. Hibernate lo traduce al SQL específico de tu BD. Esto te permite cambiar de MySQL a PostgreSQL sin tocar las queries.</p>
+
+  <pre><code class="language-java">// SQL normal:  SELECT * FROM artists WHERE formed_year > 1980
+// JPQL:        SELECT a FROM Artist a WHERE a.formedYear > :year
+//                            ↑ clase Java  ↑ campo Java (camelCase)
+
+@Query("SELECT a FROM Artist a" +
+       " LEFT JOIN FETCH a.albums al" +    // JOIN FETCH = carga albums en la misma query
+       " LEFT JOIN FETCH al.songs" +       // y las canciones también
+       " WHERE a.country = :country")
+List&lt;Artist&gt; findByCountryWithAlbumsAndSongs(@Param("country") String country);
+
+// @Query también puede hacer UPDATE/DELETE
+@Modifying                                        // ← necesario para UPDATE/DELETE
+@Query("UPDATE Artist a SET a.country = :country WHERE a.id = :id")
+int updateCountry(@Param("id") Long id, @Param("country") String country);</code></pre>
+
+  <h3>Paginación — no devolver 100.000 filas a la vez</h3>
+  <p>Cuando tienes muchos datos, no puedes devolverlos todos en una respuesta. La paginación divide los resultados en páginas.</p>
+
+  <pre><code class="language-java">// Repositorio — añade Pageable como parámetro
+public interface ArtistRepository extends JpaRepository&lt;Artist, Long&gt; {
+    Page&lt;Artist&gt; findByCountry(String country, Pageable pageable);
+}
+
+// Controlador — recibe parámetros de paginación
+@GetMapping
+public Page&lt;ArtistDTO&gt; getAll(
+        @RequestParam(defaultValue = "0")  int page,    // número de página (empieza en 0)
+        @RequestParam(defaultValue = "10") int size,    // resultados por página
+        @RequestParam(defaultValue = "name") String sort,   // campo para ordenar
+        @RequestParam(defaultValue = "asc") String dir) {   // dirección
+
+    Sort.Direction direction = dir.equalsIgnoreCase("desc") ? Sort.Direction.DESC : Sort.Direction.ASC;
+    Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sort));
+    return artistRepository.findAll(pageable).map(artistService::toDTO);
+}
+
+// Respuesta que devuelve Page&lt;T&gt;:
+// {
+//   "content": [ ...artistas... ],
+//   "totalElements": 150,
+//   "totalPages": 15,
+//   "size": 10,
+//   "number": 0,          ← página actual
+//   "first": true,
+//   "last": false
+// }</code></pre>
+
+  <pre><code class="language-bash"># Ejemplos de petición:
+GET /api/artists?page=0&size=10              # Primera página, 10 por página
+GET /api/artists?page=2&size=5&sort=formedYear&dir=desc  # Página 3, 5 por página, ordenado por año desc</code></pre>
+</div>
+
+<!-- ============================================================ M12: TRANSACTIONAL -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="12">
+    <div class="lbl">Módulo 12 · Buenas Prácticas</div>
+    <h2>@Transactional — integridad de datos</h2>
+  </div>
+
+  <h3>¿Qué es una transacción? — la analogía bancaria</h3>
+  <p>Imagina que transfieres 100€ de tu cuenta A a la cuenta B. Esto requiere dos operaciones: restar 100€ de A y sumar 100€ a B. Si el sistema falla entre medio (luz se va, error de red), tienes un problema: se restó de A pero no se sumó a B. El dinero desapareció.</p>
+
+  <p>Una <strong>transacción</strong> agrupa varias operaciones de BD y garantiza que <strong>todas ocurren o ninguna ocurre</strong>. Esto se llama principio ACID:</p>
+
+  <div class="tw"><table>
+    <thead><tr><th>Propiedad</th><th>Significa</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Atomicidad</strong></td><td>Todo o nada — si falla una parte, se deshace todo</td><td>La transferencia: restar Y sumar, o ninguna</td></tr>
+      <tr><td><strong>Consistencia</strong></td><td>La BD pasa de un estado válido a otro estado válido</td><td>El total de dinero es el mismo antes y después</td></tr>
+      <tr><td><strong>Aislamiento</strong></td><td>Transacciones concurrentes no se "ven" entre sí</td><td>Dos transferencias simultáneas no interfieren</td></tr>
+      <tr><td><strong>Durabilidad</strong></td><td>Una vez confirmada, la operación persiste aunque falle el sistema</td><td>La transferencia queda grabada aunque se vaya la luz</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>@Transactional en Spring — cómo funciona</h3>
+  <pre><code class="language-java">@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)   // Optimización: las queries de lectura son más eficientes
+public class ArtistService {
+
+    @Transactional  // Sobreescribe readOnly=true → esta sí puede escribir
+    public void transferAlbums(Long fromArtistId, Long toArtistId) {
+        Artist from = findById(fromArtistId);
+        Artist to = findById(toArtistId);
+
+        List&lt;Album&gt; albums = albumRepo.findByArtistId(fromArtistId);
+        albums.forEach(album -> album.setArtist(to));
+        albumRepo.saveAll(albums);
+
+        // Si CUALQUIERA de estas operaciones falla → ROLLBACK AUTOMÁTICO
+        // Ningún álbum se mueve si hay un error
+    }
+
+    // @Transactional también mantiene el contexto de persistencia abierto:
+    @Transactional
+    public void modifyAndAccess() {
+        Artist artist = artistRepo.findById(1L).orElseThrow();
+        artist.setName("Nuevo Nombre");
+        // No necesitas llamar a save() explícitamente si estás dentro de una transacción:
+        // Hibernate detecta los cambios automáticamente (dirty checking) y hace UPDATE al final
+    }
+}</code></pre>
+
+  <div class="box warn"><div class="bt">⚠️ Error común con @Transactional</div>
+    <code>@Transactional</code> solo funciona cuando el método es llamado <strong>desde FUERA de la clase</strong>. Si un método de la misma clase llama a otro método @Transactional de la misma clase, Spring no intercepta la llamada y la transacción no se aplica. Solución: extrae el método a otro service, o usa <code>self-injection</code>.
+  </div>
+</div>
+
+<!-- ============================================================ M13: SECURITY + JWT -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="13">
+    <div class="lbl">Módulo 13 · Siguientes Pasos</div>
+    <h2>Spring Security + JWT — autenticación sin sesiones</h2>
+  </div>
+
+  <h3>Autenticación vs Autorización — no confundirlas</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Autenticación</th><th>Autorización</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Pregunta que responde</strong></td><td>¿Quién eres tú?</td><td>¿Qué puedes hacer?</td></tr>
+      <tr><td><strong>Cómo se verifica</strong></td><td>Usuario + contraseña, JWT</td><td>Roles, permisos</td></tr>
+      <tr><td><strong>En Spring</strong></td><td>JwtAuthFilter, UserDetailsService</td><td>@PreAuthorize, SecurityFilterChain</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>¿Qué es JWT? — anatomía del token</h3>
+  <p>JWT (JSON Web Token) es un string compacto y firmado que contiene información verificable. Tiene 3 partes separadas por puntos:</p>
+
+  <pre><code class="language-bash">eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsInJvbGUiOiJBRE1JTiIsImlhdCI6MTcwNTMxNjkwMH0.XkMoB1...
+    ↑ HEADER (base64)        ↑ PAYLOAD (base64)                                           ↑ SIGNATURE
+
+# Decodificado:
+# Header: {"alg":"HS256"}                              ← algoritmo de firma
+# Payload: {"sub":"admin","role":"ADMIN","iat":...,"exp":...}  ← datos del usuario
+# Signature: HMACSHA256(header+"."+payload, SECRET_KEY)       ← firma para verificar integridad</code></pre>
+
+  <div class="analogy">
+    <div class="at">🎭 Analogía — El carnet de identidad</div>
+    JWT es como un <strong>carnet de identidad firmado por el gobierno</strong>. Cuando muestras tu carnet, el guardia de seguridad no llama al gobierno para verificarte — simplemente mira el sello (la firma) y si es válido, te deja pasar. El carnet tiene una fecha de caducidad. Nadie puede falsificarlo sin conocer la clave secreta del gobierno.
+  </div>
+
+  <div class="flow">
+    <div class="fs">POST /auth/login</div><span class="fa">→</span>
+    <div class="fs">Verificar credenciales</div><span class="fa">→</span>
+    <div class="fs">Generar JWT</div><span class="fa">→</span>
+    <div class="fs">Cliente guarda token</div><span class="fa">→</span>
+    <div class="fs">GET /api/artists + "Bearer TOKEN"</div><span class="fa">→</span>
+    <div class="fs">JwtAuthFilter valida</div><span class="fa">→</span>
+    <div class="fs">Respuesta</div>
+  </div>
+
+  <h3>Sesiones vs JWT — por qué JWT es mejor para APIs</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Sesiones (stateful)</th><th>JWT (stateless)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>El servidor guarda estado</strong></td><td>Sí — en memoria o BD</td><td>No — toda la info está en el token</td></tr>
+      <tr><td><strong>Escalabilidad</strong></td><td>Difícil — varios servidores deben compartir sesiones</td><td>Fácil — cualquier servidor valida el token</td></tr>
+      <tr><td><strong>Para móviles/SPAs</strong></td><td>Complicado (CORS, cookies)</td><td>Ideal — header Authorization</td></tr>
+      <tr><td><strong>Revocar acceso</strong></td><td>Fácil — borras la sesión</td><td>Difícil — el token es válido hasta que expira</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Implementación completa paso a paso</h3>
+  <pre><code class="language-java">// 1. JwtUtil — genera y valida tokens
+@Component
+public class JwtUtil {
+    @Value("${app.jwt.secret}") private String secret;  // clave de 64+ chars en properties
+
+    public String generateToken(UserDetails user) {
+        return Jwts.builder()
+            .subject(user.getUsername())
+            .claim("role", user.getAuthorities().iterator().next().getAuthority())
+            .issuedAt(new Date())
+            .expiration(new Date(System.currentTimeMillis() + 86_400_000))  // 24h
+            .signWith(Keys.hmacShaKeyFor(secret.getBytes()))
+            .compact();
+    }
+
+    public String extractUsername(String token) {
+        return getClaims(token).getSubject();
+    }
+
+    public boolean isTokenValid(String token, UserDetails user) {
+        return extractUsername(token).equals(user.getUsername()) && !isExpired(token);
+    }
+
+    private Claims getClaims(String token) {
+        return Jwts.parser().verifyWith(Keys.hmacShaKeyFor(secret.getBytes()))
+            .build().parseSignedClaims(token).getPayload();
+    }
+
+    private boolean isExpired(String token) {
+        return getClaims(token).getExpiration().before(new Date());
+    }
+}
+
+// 2. JwtAuthFilter — intercepta CADA petición HTTP
+@Component @RequiredArgsConstructor
+public class JwtAuthFilter extends OncePerRequestFilter {
+    private final JwtUtil jwtUtil;
+    private final UserDetailsService userDetailsService;
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
+            throws ServletException, IOException {
+        String header = req.getHeader("Authorization");
+
+        if (header != null && header.startsWith("Bearer ")) {
+            String token = header.substring(7);
+            String username = jwtUtil.extractUsername(token);
+
+            if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                UserDetails user = userDetailsService.loadUserByUsername(username);
+                if (jwtUtil.isTokenValid(token, user)) {
+                    // Marca al usuario como autenticado para esta petición
+                    var auth = new UsernamePasswordAuthenticationToken(
+                        user, null, user.getAuthorities());
+                    SecurityContextHolder.getContext().setAuthentication(auth);
+                }
+            }
+        }
+        chain.doFilter(req, res);
+    }
+}
+
+// 3. SecurityConfig — qué URLs requieren autenticación
+@Configuration @EnableWebSecurity @EnableMethodSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+    private final JwtAuthFilter jwtAuthFilter;
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        return http
+            .csrf(AbstractHttpConfigurer::disable)       // APIs REST no usan CSRF
+            .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/api/auth/**").permitAll()  // login/register: sin token
+                .requestMatchers(HttpMethod.GET, "/api/artists/**").hasAnyRole("USER","ADMIN")
+                .requestMatchers("/api/**").hasRole("ADMIN")  // resto: solo ADMIN
+            )
+            .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class)
+            .build();
+    }
+
+    @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(); }
+}
+
+// 4. AuthController — endpoints de login y registro
+@RestController @RequestMapping("/api/auth") @RequiredArgsConstructor
+public class AuthController {
+    private final AuthenticationManager authManager;
+    private final UserRepository userRepo;
+    private final PasswordEncoder encoder;
+    private final JwtUtil jwtUtil;
+
+    @PostMapping("/login")
+    public ResponseEntity&lt;AuthResponse&gt; login(@Valid @RequestBody AuthRequest req) {
+        // Esto verifica username/password y lanza excepción si son incorrectos
+        authManager.authenticate(
+            new UsernamePasswordAuthenticationToken(req.getUsername(), req.getPassword()));
+        User user = userRepo.findByUsername(req.getUsername()).orElseThrow();
+        return ResponseEntity.ok(new AuthResponse(jwtUtil.generateToken(user), user.getUsername()));
+    }
+}</code></pre>
+
+  <h3>BCrypt — por qué nunca guardas contraseñas en texto plano</h3>
+  <p>Guardar contraseñas como "password123" en la BD es un crimen de seguridad. Si alguien accede a la BD, tiene las contraseñas de todos. BCrypt es un algoritmo de hash lento y salado que hace que descifrar contraseñas sea computacionalmente inviable.</p>
+
+  <pre><code class="language-java">@Bean
+public PasswordEncoder passwordEncoder() {
+    return new BCryptPasswordEncoder();  // factor de trabajo por defecto: 10 (2^10 = 1024 iteraciones)
+}
+
+// Al registrar un usuario:
+user.setPassword(passwordEncoder.encode("miContraseña123"));
+// Resultado: "$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"
+// No es reversible — BCrypt.matches() compara sin descifrar</code></pre>
+</div>
+
+<!-- ============================================================ M14: FLYWAY -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="14">
+    <div class="lbl">Módulo 14 · Siguientes Pasos</div>
+    <h2>Flyway — migraciones versionadas de BD</h2>
+  </div>
+
+  <h3>¿Por qué no usar ddl-auto=update en producción?</h3>
+  <p>Con <code>ddl-auto=update</code>, Hibernate intenta alterar las tablas automáticamente al detectar cambios en las entidades. El problema es que Hibernate no puede hacer todo: no puede renombrar columnas, no puede cambiar tipos en ciertos casos, y si falla a mitad, puede dejar la BD en un estado inconsistente.</p>
+
+  <div class="analogy">
+    <div class="at">🎭 Analogía — Flyway como Git para la BD</div>
+    <strong>Git</strong> tiene commits numerados que registran cada cambio en el código. <strong>Flyway</strong> hace lo mismo para la BD: cada "migración" es un script SQL numerado. Sabes exactamente en qué versión está cada entorno (dev, staging, producción) y puedes reproducir el estado exacto de la BD en cualquier momento.
+  </div>
+
+  <h3>Cómo funciona Flyway internamente</h3>
+  <ol class="steps">
+    <li>Al arrancar la app, Flyway mira la tabla <code>flyway_schema_history</code> (la crea si no existe)</li>
+    <li>Busca todos los archivos <code>V*__*.sql</code> en <code>db/migration/</code></li>
+    <li>Compara los scripts con los ya ejecutados en la tabla</li>
+    <li>Ejecuta en orden los scripts pendientes</li>
+    <li>Si un script falla, para la app y registra el error</li>
+  </ol>
+
+  <h3>Naming convention de archivos</h3>
+  <pre><code class="language-bash">src/main/resources/db/migration/
+  V1__initial_schema.sql        # V + NÚMERO + __ + DESCRIPCIÓN (doble guion bajo)
+  V2__sample_data.sql
+  V3__add_email_to_artists.sql   # SIEMPRE incrementar el número
+  V4__create_genres_table.sql
+  V5__add_index_artist_name.sql  # índices, constraints
+  R__refresh_views.sql           # R = Repeatable: se re-ejecuta si el contenido cambia</code></pre>
+
+  <div class="box err"><div class="bt">🚫 Regla de oro: NUNCA modifiques un archivo ya aplicado</div>
+    Flyway calcula el checksum de cada archivo. Si modificas <code>V1__initial_schema.sql</code> después de haberlo aplicado, la próxima vez que arranques la app, Flyway detectará que el checksum cambió y <strong>la app no arrancará</strong>. Siempre crea un nuevo archivo con número mayor.
+  </div>
+
+  <pre><code class="language-sql">-- V3__add_email_to_artists.sql  — ejemplo de migración real
+ALTER TABLE artists ADD COLUMN email VARCHAR(200);
+ALTER TABLE artists ADD COLUMN active BOOLEAN DEFAULT TRUE NOT NULL;
+CREATE INDEX idx_artists_email ON artists(email);
+CREATE INDEX idx_artists_country ON artists(country);</code></pre>
+</div>
+
+<!-- ============================================================ M15: MAPSTRUCT -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="15">
+    <div class="lbl">Módulo 15 · Siguientes Pasos</div>
+    <h2>MapStruct — mapeo automático de DTOs</h2>
+  </div>
+
+  <h3>El problema que resuelve</h3>
+  <p>Cuando tienes muchas entidades y DTOs, escribir la conversión manualmente es tedioso y propenso a errores. Si añades un campo nuevo a la entidad y olvidas añadirlo al DTO y al método de conversión, el dato desaparece silenciosamente.</p>
+
+  <p>MapStruct <strong>genera el código de conversión en tiempo de compilación</strong> (no usa reflection en runtime como ModelMapper). Si olvidas mapear un campo, lo detecta en compilación o te advierte.</p>
+
+  <pre><code class="language-java">// Con MapStruct — defines la interfaz, él genera la implementación
+@Mapper(componentModel = "spring")   // se registra como bean de Spring (@Autowired funciona)
+public interface AlbumMapper {
+
+    // Campos con el mismo nombre: se mapean automáticamente
+    // artist.id → artistId: lo tienes que indicar con @Mapping
+    @Mapping(source = "artist.id",   target = "artistId")
+    @Mapping(source = "artist.name", target = "artistName")
+    AlbumDTO toDTO(Album album);
+
+    // Mapear una lista completa
+    List&lt;AlbumDTO&gt; toDTOList(List&lt;Album&gt; albums);
+
+    // Inverso: de DTO a Entidad (ignora campos que no existen en el DTO)
+    @Mapping(target = "id",     ignore = true)    // la BD genera el ID
+    @Mapping(target = "artist", ignore = true)    // lo seteas en el servicio
+    @Mapping(target = "songs",  ignore = true)    // no viene en el request
+    Album toEntity(CreateAlbumRequest dto);
+}
+
+// En el servicio — usa el mapper inyectado
+@Service @RequiredArgsConstructor
+public class AlbumService {
+    private final AlbumRepository albumRepository;
+    private final AlbumMapper albumMapper;   // Spring inyecta la implementación generada
+
+    public List&lt;AlbumDTO&gt; findAll() {
+        return albumMapper.toDTOList(albumRepository.findAll());
+    }
+}</code></pre>
+
+  <div class="tw"><table>
+    <thead><tr><th></th><th>Conversión manual</th><th>MapStruct</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Código a escribir</strong></td><td>Un método de conversión por cada par</td><td>Solo la interfaz con anotaciones</td></tr>
+      <tr><td><strong>Detección de errores</strong></td><td>En runtime (el dato desaparece)</td><td>En compilación (el compilador avisa)</td></tr>
+      <tr><td><strong>Rendimiento</strong></td><td>Normal</td><td>Igual o mejor (código generado, sin reflection)</td></tr>
+      <tr><td><strong>Cuándo preferirlo</strong></td><td>1-3 entidades simples</td><td>Proyectos con 10+ entidades y DTOs</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- ============================================================ M16: TESTS -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="16">
+    <div class="lbl">Módulo 16 · Siguientes Pasos</div>
+    <h2>Tests — @DataJpaTest, MockMvc, @SpringBootTest</h2>
+  </div>
+
+  <h3>¿Por qué escribir tests?</h3>
+  <p>Los tests automáticos son código que verifica que tu código funciona. Sin tests, cada vez que haces un cambio tienes que verificar manualmente que no rompiste nada — lo que lleva horas y aun así dejas pasar bugs. Con tests, ejecutas <code>./mvnw test</code> y en segundos sabes si algo está roto.</p>
+
+  <h3>La pirámide de tests</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>Spring Boot</th><th>Velocidad</th><th>Cantidad</th><th>Qué prueba</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Unitario</strong></td><td>JUnit + Mockito puro</td><td>Rapidísimo (&lt;1ms)</td><td>Muchos</td><td>Métodos individuales en aislamiento</td></tr>
+      <tr><td><strong>Integración</strong></td><td>@DataJpaTest, @WebMvcTest</td><td>Rápido (1-5s)</td><td>Moderados</td><td>Una capa con dependencias reales</td></tr>
+      <tr><td><strong>End-to-End</strong></td><td>@SpringBootTest</td><td>Lento (10-30s)</td><td>Pocos</td><td>El flujo completo HTTP→BD→respuesta</td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code class="language-java">// @DataJpaTest — solo carga la capa JPA + H2 en memoria. Sin Security, sin Controllers
+@DataJpaTest
+class ArtistRepositoryTest {
+
+    @Autowired private ArtistRepository artistRepository;
+
+    @Test
+    void shouldFindByCountry() {
+        // Given — preparamos el escenario
+        artistRepository.save(Artist.builder().name("Kreator").country("Germany").build());
+        artistRepository.save(Artist.builder().name("Accept").country("Germany").build());
+        artistRepository.save(Artist.builder().name("Metallica").country("USA").build());
+
+        // When — ejecutamos lo que queremos probar
+        List&lt;Artist&gt; result = artistRepository.findByCountry("Germany");
+
+        // Then — verificamos el resultado
+        assertThat(result).hasSize(2);
+        assertThat(result).extracting(Artist::getName)
+            .containsExactlyInAnyOrder("Kreator", "Accept");
+    }
+}
+
+// @SpringBootTest + MockMvc — contexto completo, simula HTTP sin servidor real
+@SpringBootTest
+@AutoConfigureMockMvc
+class ArtistControllerTest {
+
+    @Autowired private MockMvc mockMvc;
+    @Autowired private ObjectMapper objectMapper;
+
+    @MockBean  // ← reemplaza el ArtistService real por un mock de Mockito
+    private ArtistService artistService;
+
+    @Test
+    @WithMockUser  // ← simula que hay un usuario autenticado
+    void shouldReturnListOfArtists() throws Exception {
+        // Given — el mock devuelve datos fijos
+        when(artistService.findAll()).thenReturn(List.of(
+            Artist.builder().id(1L).name("Metallica").country("USA").build()
+        ));
+
+        // When + Then — ejecuta la petición y verifica la respuesta
+        mockMvc.perform(get("/api/artists"))
+            .andExpect(status().isOk())                        // código HTTP 200
+            .andExpect(jsonPath("$[0].name").value("Metallica"))  // campo en el JSON
+            .andExpect(jsonPath("$.length()").value(1));        // solo 1 resultado
+    }
+
+    @Test
+    @WithMockUser(roles = "USER")
+    void userShouldNotCreateArtist() throws Exception {
+        mockMvc.perform(post("/api/artists")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"name\":\"Test\"}"))
+            .andExpect(status().isForbidden());  // 403 — no tiene rol ADMIN
+    }
+}</code></pre>
+</div>
+
+<!-- ============================================================ M17: CACHE -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="17">
+    <div class="lbl">Módulo 17 · Siguientes Pasos</div>
+    <h2>Spring Cache — @Cacheable y Redis</h2>
+  </div>
+
+  <h3>¿Qué es un caché y cuándo importa?</h3>
+  <p>Un caché es una memoria rápida donde guardas resultados de operaciones costosas para no repetirlas. Si <code>findAll()</code> tarda 200ms consultando la BD y lo llaman 1000 veces por minuto, estás ejecutando 1000 queries innecesarias. Con caché, ejecutas 1 query y devuelves el resultado guardado para las demás 999.</p>
+
+  <div class="analogy">
+    <div class="at">🎭 Analogía — el post-it en tu escritorio</div>
+    En vez de ir al archivador (BD) cada vez que alguien pregunta el teléfono del cliente VIP, pones un post-it en tu escritorio con el número. Cuando cambia el teléfono, tiras el post-it y vas al archivador una vez más.
+  </div>
+
+  <pre><code class="language-java">@SpringBootApplication
+@EnableCaching    // ← activa el sistema de caché (obligatorio)
+public class App { ... }
+
+@Service @RequiredArgsConstructor
+public class ArtistService {
+
+    // @Cacheable — si el resultado ya está en caché, lo devuelve sin ejecutar el método
+    // La PRIMERA llamada ejecuta el método y guarda el resultado.
+    // Las SIGUIENTES llamadas devuelven el valor guardado directamente.
+    @Cacheable("artists")
+    public List&lt;Artist&gt; findAll() {
+        // Con caché: solo se ejecuta la PRIMERA vez
+        return artistRepository.findAll();  // query a BD
+    }
+
+    // Caché con clave dinámica — cada artista tiene su entrada en caché
+    @Cacheable(value = "artists", key = "#id")
+    public Artist findById(Long id) {
+        return artistRepository.findById(id).orElseThrow();
+    }
+
+    // @CacheEvict — invalida el caché cuando los datos cambian
+    @Transactional
+    @CacheEvict(value = "artists", allEntries = true)  // borra TODA la caché "artists"
+    public Artist create(CreateArtistRequest request) {
+        return artistRepository.save(/* ... */);
+    }
+
+    // @CacheEvict con clave específica — solo invalida la entrada de ese artista
+    @Transactional
+    @CacheEvict(value = "artists", key = "#id")
+    public void delete(Long id) {
+        artistRepository.deleteById(id);
+    }
+
+    // @CachePut — actualiza el caché después de un update (no lo invalida, lo actualiza)
+    @Transactional
+    @CachePut(value = "artists", key = "#id")
+    public Artist update(Long id, CreateArtistRequest request) {
+        Artist existing = findById(id);
+        existing.setName(request.getName());
+        return artistRepository.save(existing);
+    }
+}
+
+// properties — caché simple en memoria (development)
+// spring.cache.type=simple
+
+// properties — Redis (producción, distribuido entre varios servidores)
+// spring.cache.type=redis
+// spring.data.redis.host=localhost
+// spring.data.redis.port=6379</code></pre>
+
+  <div class="box warn"><div class="bt">⚠️ ¿Qué cachear y qué no?</div>
+    <strong>Cachear:</strong> datos que cambian poco (catálogos, configuraciones, artistas), endpoints de solo lectura muy llamados.<br>
+    <strong>No cachear:</strong> datos personales de usuarios (privacidad), datos que deben ser siempre frescos, resultados con parámetros muy variables (efecto negativo en memoria).
+  </div>
+</div>
+
+<!-- ============================================================ JAVA MODERNO -->
+<div class="wrap pb">
+  <div class="sdiv">Java Moderno — Java 8 a Java 21</div>
+
+  <div class="mhdr" data-n="J1">
+    <div class="lbl">Java Moderno · J1</div>
+    <h2>Lambdas y Functional Interfaces</h2>
+  </div>
+
+  <h3>¿Qué es una lambda?</h3>
+  <p>Una lambda es una <strong>función anónima</strong> — una función sin nombre que puedes tratar como un valor: pasarla como argumento, guardarla en una variable, devolverla desde otro método. Antes de Java 8 (2014), para esto necesitabas crear clases anónimas muy verbosas.</p>
+
+  <div class="ba">
+    <div class="ba-box before">
+      <div class="ba-lbl">❌ Antes de Java 8 — clase anónima</div>
+      <pre><code class="language-java">// Ordenar una lista requería una clase anónima completa
+List&lt;String&gt; names = Arrays.asList("Slayer","Tool","Opeth");
+Collections.sort(names, new Comparator&lt;String&gt;() {
+    @Override
+    public int compare(String a, String b) {
+        return a.compareTo(b);
+    }
+});
+// 6 líneas para algo trivial</code></pre>
+    </div>
+    <div class="ba-box after">
+      <div class="ba-lbl">✅ Java 8+ — lambda</div>
+      <pre><code class="language-java">List&lt;String&gt; names = Arrays.asList("Slayer","Tool","Opeth");
+// Lambda: (parámetros) -> expresión
+names.sort((a, b) -> a.compareTo(b));
+// O aún más corto con method reference:
+names.sort(String::compareTo);
+// 1 línea, mismo resultado</code></pre>
+    </div>
+  </div>
+
+  <h3>Sintaxis de lambdas</h3>
+  <pre><code class="language-java">// Forma general: (parámetros) -> { cuerpo }
+// Si el cuerpo es una sola expresión, puedes omitir {} y return:
+
+// Sin parámetros
+Runnable r = () -> System.out.println("Hola!");
+
+// Un parámetro (puedes omitir los paréntesis)
+Consumer&lt;String&gt; print = s -> System.out.println(s);
+Consumer&lt;String&gt; print2 = System.out::println;  // method reference equivalente
+
+// Dos parámetros
+BiFunction&lt;Integer, Integer, Integer&gt; suma = (a, b) -> a + b;
+int resultado = suma.apply(3, 4);  // 7
+
+// Cuerpo con varias líneas
+Function&lt;String, String&gt; format = name -> {
+    String trimmed = name.trim();
+    return trimmed.toUpperCase();
+};</code></pre>
+
+  <h3>Las Functional Interfaces más usadas</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Interfaz</th><th>Método</th><th>Firma</th><th>Para qué</th></tr></thead>
+    <tbody>
+      <tr><td><code>Predicate&lt;T&gt;</code></td><td>test(T)</td><td>T → boolean</td><td>Filtrar — ¿cumple la condición?</td></tr>
+      <tr><td><code>Function&lt;T,R&gt;</code></td><td>apply(T)</td><td>T → R</td><td>Transformar — convierte T en R</td></tr>
+      <tr><td><code>Consumer&lt;T&gt;</code></td><td>accept(T)</td><td>T → void</td><td>Consumir — hace algo con T, no devuelve nada</td></tr>
+      <tr><td><code>Supplier&lt;T&gt;</code></td><td>get()</td><td>() → T</td><td>Proveer — genera un T sin recibir nada</td></tr>
+      <tr><td><code>BiFunction&lt;T,U,R&gt;</code></td><td>apply(T,U)</td><td>T,U → R</td><td>Función con dos parámetros</td></tr>
+      <tr><td><code>Comparator&lt;T&gt;</code></td><td>compare(T,T)</td><td>T,T → int</td><td>Ordenar — compara dos T</td></tr>
+      <tr><td><code>UnaryOperator&lt;T&gt;</code></td><td>apply(T)</td><td>T → T</td><td>Transformar — mismo tipo entrada y salida</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- ============================================================ J2: STREAMS -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="J2">
+    <div class="lbl">Java Moderno · J2</div>
+    <h2>Streams — filter, map, reduce, collect y más</h2>
+  </div>
+
+  <h3>¿Qué es un Stream?</h3>
+  <p>Un Stream es una secuencia de elementos sobre la que puedes aplicar operaciones de forma encadenada (pipeline). No es una colección — no almacena datos. Es un "tubo" por el que fluyen los datos aplicando transformaciones.</p>
+
+  <div class="analogy">
+    <div class="at">🎭 Analogía — La cadena de montaje</div>
+    Imagina una fábrica de coches. En la cadena de montaje, el coche pasa por varias estaciones: <strong>filter</strong> (descartar los defectuosos), <strong>map</strong> (pintarlos), <strong>sorted</strong> (ordenar por modelo). Al final, <strong>collect</strong> recoge el resultado. Cada estación hace una cosa. El coche fluye por todas.
+  </div>
+
+  <pre><code class="language-java">// Los datos de partida — usaremos esta lista en todos los ejemplos:
+List&lt;String&gt; bandas = List.of("Metallica", "Iron Maiden", "Megadeth",
+                               "Slayer", "Anthrax", "Pantera");
+List&lt;Integer&gt; numeros = List.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);</code></pre>
+
+  <h3>filter — filtrar elementos que cumplen una condición</h3>
+  <p>Mantiene solo los elementos que devuelven <code>true</code> en el Predicate.</p>
+
+  <div class="dt">
+    <div class="dt-box">
+      <div class="dt-lbl">Entrada</div>
+      <pre><code class="language-java">["Metallica","Iron Maiden",
+ "Megadeth","Slayer",
+ "Anthrax","Pantera"]</code></pre>
+    </div>
+    <div class="dt-arrow">→</div>
+    <div class="dt-box">
+      <div class="dt-lbl">Salida (nombres con más de 7 letras)</div>
+      <pre><code class="language-java">["Metallica","Iron Maiden",
+ "Megadeth","Anthrax","Pantera"]</code></pre>
+    </div>
+  </div>
+  <pre><code class="language-java">List&lt;String&gt; resultado = bandas.stream()
+    .filter(banda -> banda.length() > 7)   // Predicate: ¿tiene más de 7 letras?
+    .collect(Collectors.toList());
+// → ["Metallica", "Iron Maiden", "Megadeth", "Anthrax", "Pantera"]
+
+// Encadenando múltiples filter:
+List&lt;String&gt; resultado2 = bandas.stream()
+    .filter(b -> b.length() > 5)
+    .filter(b -> b.contains("a"))      // también contiene "a"
+    .filter(b -> !b.equals("Pantera")) // pero no es Pantera
+    .toList();  // Java 16+ — equivalente a collect(toList()) pero inmutable</code></pre>
+
+  <h3>map — transformar cada elemento</h3>
+  <p>Convierte cada elemento de un tipo en otro. El Stream resultante puede ser de diferente tipo.</p>
+
+  <div class="dt">
+    <div class="dt-box">
+      <div class="dt-lbl">Entrada</div>
+      <pre><code class="language-java">["Metallica","Iron Maiden",
+ "Megadeth","Slayer"]</code></pre>
+    </div>
+    <div class="dt-arrow">→</div>
+    <div class="dt-box">
+      <div class="dt-lbl">Salida (en mayúsculas)</div>
+      <pre><code class="language-java">["METALLICA","IRON MAIDEN",
+ "MEGADETH","SLAYER"]</code></pre>
+    </div>
+  </div>
+  <pre><code class="language-java">// String → String (transform)
+List&lt;String&gt; upper = bandas.stream()
+    .map(String::toUpperCase)   // method reference: equivalente a b -> b.toUpperCase()
+    .toList();
+
+// String → Integer (cambio de tipo)
+List&lt;Integer&gt; longitudes = bandas.stream()
+    .map(String::length)         // cada String → su longitud como Integer
+    .toList();
+// → [9, 10, 7, 6, 7, 7]
+
+// Objeto → DTO (el uso más común en Spring Boot)
+List&lt;ArtistDTO&gt; dtos = artists.stream()
+    .map(artist -> new ArtistDTO(artist.getId(), artist.getName()))
+    .toList();
+
+// Encadenando filter + map:
+List&lt;String&gt; resultado = bandas.stream()
+    .filter(b -> b.length() > 7)     // filtrar
+    .map(String::toUpperCase)         // transformar
+    .sorted()                         // ordenar alfabéticamente
+    .toList();</code></pre>
+
+  <h3>sorted — ordenar</h3>
+  <div class="dt">
+    <div class="dt-box">
+      <div class="dt-lbl">Entrada</div>
+      <pre><code class="language-java">["Metallica","Iron Maiden",
+ "Megadeth","Slayer"]</code></pre>
+    </div>
+    <div class="dt-arrow">→</div>
+    <div class="dt-box">
+      <div class="dt-lbl">Salida (orden alfabético)</div>
+      <pre><code class="language-java">["Iron Maiden","Megadeth",
+ "Metallica","Slayer"]</code></pre>
+    </div>
+  </div>
+  <pre><code class="language-java">// Orden natural (alfabético para Strings, numérico para números)
+bandas.stream().sorted().toList();
+
+// Orden inverso
+bandas.stream().sorted(Comparator.reverseOrder()).toList();
+
+// Ordenar objetos por un campo
+artists.stream()
+    .sorted(Comparator.comparing(Artist::getName))          // A → Z
+    .toList();
+
+artists.stream()
+    .sorted(Comparator.comparing(Artist::getFormedYear).reversed())  // más recientes primero
+    .toList();
+
+// Ordenar por múltiples criterios
+artists.stream()
+    .sorted(Comparator.comparing(Artist::getCountry)
+                      .thenComparing(Artist::getName))  // primero por país, luego por nombre
+    .toList();</code></pre>
+
+  <h3>reduce — combinar todos los elementos en uno</h3>
+  <div class="dt">
+    <div class="dt-box">
+      <div class="dt-lbl">Entrada</div>
+      <pre><code class="language-java">[1, 2, 3, 4, 5]</code></pre>
+    </div>
+    <div class="dt-arrow">→</div>
+    <div class="dt-box">
+      <div class="dt-lbl">Salida (suma = 15)</div>
+      <pre><code class="language-java">15</code></pre>
+    </div>
+  </div>
+  <pre><code class="language-java">// reduce(valorInicial, acumulador)
+int suma = numeros.stream()
+    .reduce(0, (acc, n) -> acc + n);   // 0+1=1, 1+2=3, 3+3=6, ... = 15
+// Más corto:
+int suma2 = numeros.stream().reduce(0, Integer::sum);
+
+// Concatenar strings
+String todos = bandas.stream()
+    .reduce("", (acc, s) -> acc + (acc.isEmpty() ? "" : ", ") + s);
+// → "Metallica, Iron Maiden, Megadeth, Slayer, Anthrax, Pantera"
+
+// Operaciones numéricas rápidas con IntStream
+int suma3   = numeros.stream().mapToInt(Integer::intValue).sum();
+double avg  = numeros.stream().mapToInt(Integer::intValue).average().orElse(0);
+int max     = numeros.stream().mapToInt(Integer::intValue).max().orElse(0);
+int min     = numeros.stream().mapToInt(Integer::intValue).min().orElse(0);
+long count  = bandas.stream().filter(b -> b.length() > 7).count();</code></pre>
+
+  <h3>collect — recoger el resultado</h3>
+  <pre><code class="language-java">// → List
+List&lt;String&gt; lista = bandas.stream().filter(...).collect(Collectors.toList());
+List&lt;String&gt; lista2 = bandas.stream().filter(...).toList();  // Java 16+
+
+// → Set (sin duplicados)
+Set&lt;String&gt; set = bandas.stream().collect(Collectors.toSet());
+
+// → Map (key → value)
+Map&lt;Long, Artist&gt; byId = artists.stream()
+    .collect(Collectors.toMap(Artist::getId, a -> a));
+
+// → String concatenado con joining
+String joined = bandas.stream()
+    .collect(Collectors.joining(", ", "[", "]"));
+// → "[Metallica, Iron Maiden, Megadeth, Slayer]"
+
+// → Agrupar por un campo (groupingBy)
+Map&lt;String, List&lt;Artist&gt;&gt; byCountry = artists.stream()
+    .collect(Collectors.groupingBy(Artist::getCountry));
+// → {"USA": [Metallica, Megadeth, Slayer], "UK": [Iron Maiden, Black Sabbath]}
+
+// → Contar por grupo
+Map&lt;String, Long&gt; countByCountry = artists.stream()
+    .collect(Collectors.groupingBy(Artist::getCountry, Collectors.counting()));
+// → {"USA": 3, "UK": 2, "Germany": 1}
+
+// → Dividir en dos grupos (partitioningBy)
+Map&lt;Boolean, List&lt;String&gt;&gt; byLength = bandas.stream()
+    .collect(Collectors.partitioningBy(b -> b.length() > 7));
+// → {true: ["Metallica","Iron Maiden","Megadeth","Anthrax","Pantera"], false: ["Slayer"]}</code></pre>
+
+  <h3>flatMap — aplanar streams de streams</h3>
+  <div class="dt">
+    <div class="dt-box">
+      <div class="dt-lbl">Entrada (lista de listas)</div>
+      <pre><code class="language-java">// Artistas con sus álbumes
+[Artist("Metallica", albums=[A,B,C]),
+ Artist("Megadeth",  albums=[D,E])]</code></pre>
+    </div>
+    <div class="dt-arrow">→</div>
+    <div class="dt-box">
+      <div class="dt-lbl">Salida (todos los álbumes en plano)</div>
+      <pre><code class="language-java">[A, B, C, D, E]</code></pre>
+    </div>
+  </div>
+  <pre><code class="language-java">// map devolvería Stream&lt;List&lt;Album&gt;&gt; — anidado
+// flatMap aplana: Stream&lt;List&lt;Album&gt;&gt; → Stream&lt;Album&gt;
+List&lt;Album&gt; allAlbums = artists.stream()
+    .flatMap(artist -> artist.getAlbums().stream())
+    .toList();
+
+// Todos los géneros únicos de todos los artistas
+Set&lt;String&gt; allGenres = artists.stream()
+    .flatMap(a -> a.getAlbums().stream())
+    .flatMap(album -> album.getSongs().stream())
+    .flatMap(song -> song.getGenres().stream())
+    .map(Genre::getName)
+    .collect(Collectors.toSet());</code></pre>
+
+  <h3>Operaciones de búsqueda — findFirst, anyMatch, allMatch, noneMatch</h3>
+  <pre><code class="language-java">// findFirst — devuelve el primer elemento que cumple la condición (Optional)
+Optional&lt;String&gt; first = bandas.stream()
+    .filter(b -> b.startsWith("M"))
+    .findFirst();
+// → Optional["Metallica"]
+
+// anyMatch — ¿existe algún elemento que cumple la condición?
+boolean hayAmericanas = bandas.stream()
+    .anyMatch(b -> b.equals("Metallica"));  // → true
+
+// allMatch — ¿TODOS cumplen la condición?
+boolean todosLargos = bandas.stream()
+    .allMatch(b -> b.length() > 3);  // → true
+
+// noneMatch — ¿NINGUNO cumple la condición?
+boolean ningunoCortisimo = bandas.stream()
+    .noneMatch(b -> b.length() < 4);  // → true
+
+// distinct — eliminar duplicados
+List&lt;String&gt; sinDuplicados = Stream.of("a","b","a","c","b")
+    .distinct()
+    .toList();  // → ["a", "b", "c"]
+
+// limit y skip — paginación manual
+List&lt;String&gt; pagina2 = bandas.stream()
+    .skip(3)    // salta los 3 primeros
+    .limit(3)   // toma los 3 siguientes
+    .toList();</code></pre>
+
+  <h3>Ejemplos reales en Spring Boot</h3>
+  <pre><code class="language-java">// En un Service — filtrar y transformar datos en la capa de negocio
+public List&lt;AlbumDTO&gt; getAlbumsAfter(Long artistId, int year) {
+    return albumRepository.findByArtistId(artistId).stream()
+        .filter(album -> album.getReleaseYear() != null && album.getReleaseYear() > year)
+        .sorted(Comparator.comparing(Album::getReleaseYear))
+        .map(albumMapper::toDTO)
+        .toList();
+}
+
+// Calcular estadísticas
+public Map&lt;String, Object&gt; getStats() {
+    List&lt;Artist&gt; all = artistRepository.findAll();
+    return Map.of(
+        "total",      all.size(),
+        "byCountry",  all.stream().collect(Collectors.groupingBy(Artist::getCountry, Collectors.counting())),
+        "oldest",     all.stream().mapToInt(a -> a.getFormedYear() != null ? a.getFormedYear() : 9999).min().orElse(0)
+    );
+}
+
+// Transformar entidades a DTOs (lo más común)
+public List&lt;SongDTO&gt; getSongsByArtist(Long artistId) {
+    return songRepository.findAllByArtistId(artistId).stream()
+        .map(song -> SongDTO.builder()
+            .id(song.getId())
+            .title(song.getTitle())
+            .duration(formatDuration(song.getDurationSeconds()))
+            .genres(song.getGenres().stream().map(Genre::getName).collect(Collectors.toSet()))
+            .build())
+        .toList();
+}</code></pre>
+</div>
+
+<!-- ============================================================ J3: OPTIONAL -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="J3">
+    <div class="lbl">Java Moderno · J3</div>
+    <h2>Optional — acabar con NullPointerException</h2>
+  </div>
+
+  <h3>El problema de null</h3>
+  <p>Cuando un método puede devolver un valor o no devolver nada, el enfoque clásico era devolver <code>null</code>. Esto causa el error más famoso de Java: <code>NullPointerException</code>. <code>Optional</code> es un contenedor que <strong>fuerza al programador a manejar explícitamente el caso "sin valor"</strong>.</p>
+
+  <div class="ba">
+    <div class="ba-box before">
+      <div class="ba-lbl">❌ Con null — el NPE acecha</div>
+      <pre><code class="language-java">Artist artist = repo.findByName("X"); // puede devolver null
+// Si es null, la siguiente línea explota con NPE:
+String country = artist.getCountry(); // ← NullPointerException!</code></pre>
+    </div>
+    <div class="ba-box after">
+      <div class="ba-lbl">✅ Con Optional — forzas el manejo</div>
+      <pre><code class="language-java">Optional&lt;Artist&gt; opt = repo.findByName("X");
+// NO puedes acceder directamente — tienes que decidir qué hacer si está vacío:
+String country = opt.map(Artist::getCountry).orElse("Unknown");</code></pre>
+    </div>
+  </div>
+
+  <h3>Creación de Optional</h3>
+  <pre><code class="language-java">Optional&lt;String&gt; con    = Optional.of("Metallica");      // tiene valor (falla si null)
+Optional&lt;String&gt; vacio  = Optional.empty();              // sin valor
+Optional&lt;String&gt; quizas = Optional.ofNullable(getValue()); // puede ser null</code></pre>
+
+  <h3>Operaciones sobre Optional</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Método</th><th>Para qué</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><code>isPresent()</code></td><td>¿Tiene valor?</td><td><code>if (opt.isPresent()) { ... }</code></td></tr>
+      <tr><td><code>isEmpty()</code></td><td>¿Está vacío?</td><td><code>if (opt.isEmpty()) throw ...</code></td></tr>
+      <tr><td><code>get()</code></td><td>Obtener el valor (lanza si vacío)</td><td>Evitar — usa orElse</td></tr>
+      <tr><td><code>orElse(T)</code></td><td>Valor por defecto si vacío</td><td><code>opt.orElse("Desconocido")</code></td></tr>
+      <tr><td><code>orElseGet(Supplier)</code></td><td>Valor por defecto lazy (solo se calcula si vacío)</td><td><code>opt.orElseGet(() -> calcularDefault())</code></td></tr>
+      <tr><td><code>orElseThrow()</code></td><td>Lanza excepción si vacío</td><td><code>opt.orElseThrow(() -> new NotFoundException())</code></td></tr>
+      <tr><td><code>map(Function)</code></td><td>Transforma el valor si está presente</td><td><code>opt.map(Artist::getName)</code></td></tr>
+      <tr><td><code>flatMap(Function)</code></td><td>Transforma a otro Optional</td><td><code>opt.flatMap(a -> a.getProfile())</code></td></tr>
+      <tr><td><code>filter(Predicate)</code></td><td>Vacía el Optional si no cumple la condición</td><td><code>opt.filter(a -> a.isActive())</code></td></tr>
+      <tr><td><code>ifPresent(Consumer)</code></td><td>Ejecuta acción si tiene valor</td><td><code>opt.ifPresent(a -> log.info(a.getName()))</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code class="language-java">// En repositorios — JpaRepository.findById() devuelve Optional
+Optional&lt;Artist&gt; opt = artistRepository.findById(1L);
+
+// Patrón 1: lanzar excepción si no existe (el más común en services)
+Artist artist = opt.orElseThrow(() -> new ResourceNotFoundException("Artista no encontrado: 1"));
+
+// Patrón 2: valor por defecto
+String name = opt.map(Artist::getName).orElse("Artista desconocido");
+
+// Patrón 3: encadenar transformaciones
+String country = artistRepository.findById(id)
+    .map(Artist::getCountry)
+    .map(String::toUpperCase)
+    .orElse("N/A");
+
+// Patrón 4: convertir a Stream para procesar
+artistRepository.findById(id)
+    .stream()                          // Optional → Stream de 0 o 1 elemento
+    .flatMap(a -> a.getAlbums().stream())
+    .forEach(album -> System.out.println(album.getTitle()));</code></pre>
+</div>
+
+<!-- ============================================================ J4: RECORDS -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="J4">
+    <div class="lbl">Java Moderno · J4 (Java 16+)</div>
+    <h2>Records — DTOs inmutables en una línea</h2>
+  </div>
+
+  <h3>¿Qué es un Record?</h3>
+  <p>Un <code>record</code> (Java 16+) es un tipo especial de clase para <strong>datos inmutables</strong>. Genera automáticamente constructor, getters, <code>equals</code>, <code>hashCode</code> y <code>toString</code>. Perfecto para DTOs que no necesitan setters.</p>
+
+  <div class="ba">
+    <div class="ba-box before">
+      <div class="ba-lbl">❌ DTO clásico con Lombok (10 líneas)</div>
+      <pre><code class="language-java">@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class ArtistDTO {
+    private Long id;
+    private String name;
+    private String country;
+    private Integer formedYear;
+}</code></pre>
+    </div>
+    <div class="ba-box after">
+      <div class="ba-lbl">✅ Record (1 línea)</div>
+      <pre><code class="language-java">public record ArtistDTO(
+    Long id,
+    String name,
+    String country,
+    Integer formedYear
+) {}</code></pre>
+    </div>
+  </div>
+
+  <pre><code class="language-java">// Uso del record
+ArtistDTO dto = new ArtistDTO(1L, "Metallica", "USA", 1981);
+System.out.println(dto.name());     // getter automático: name() no getName()
+System.out.println(dto.country()); // → "USA"
+
+// Inmutable — no tiene setters:
+// dto.name("Slayer");  ← Error de compilación
+
+// Records con validación en el constructor compacto:
+public record CreateArtistRequest(String name, String country, Integer formedYear) {
+    public CreateArtistRequest {  // constructor compacto
+        if (name == null || name.isBlank())
+            throw new IllegalArgumentException("El nombre es obligatorio");
+        if (formedYear != null && formedYear < 1900)
+            throw new IllegalArgumentException("Año inválido");
+        name = name.trim();  // puedes transformar aquí también
+    }
+}
+
+// Records en Spring Boot — en controllers y services
+@GetMapping("/{id}")
+public ArtistDTO getById(@PathVariable Long id) {
+    Artist artist = artistService.findById(id);
+    return new ArtistDTO(artist.getId(), artist.getName(), artist.getCountry(), artist.getFormedYear());
+}</code></pre>
+
+  <div class="box info"><div class="bt">💡 ¿Record o clase con Lombok?</div>
+    Usa <code>record</code> para DTOs de respuesta que son inmutables. Usa <code>@Data</code> de Lombok cuando necesites mutabilidad (Request DTOs con @Valid, entidades JPA que Hibernate necesita modificar).
+  </div>
+</div>
+
+<!-- ============================================================ J5: PATTERN MATCHING + SWITCH -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="J5">
+    <div class="lbl">Java Moderno · J5 (Java 14–21)</div>
+    <h2>Pattern Matching y Switch Expressions</h2>
+  </div>
+
+  <h3>Pattern Matching para instanceof (Java 16+)</h3>
+  <p>Antes de Java 16, después de <code>instanceof</code> tenías que hacer un cast manual. Ahora Java lo hace en la misma línea.</p>
+
+  <div class="ba">
+    <div class="ba-box before">
+      <div class="ba-lbl">❌ Antes — instanceof + cast manual</div>
+      <pre><code class="language-java">Object obj = "Metallica";
+if (obj instanceof String) {
+    String s = (String) obj;  // cast manual redundante
+    System.out.println(s.length());
+}</code></pre>
+    </div>
+    <div class="ba-box after">
+      <div class="ba-lbl">✅ Java 16+ — pattern matching</div>
+      <pre><code class="language-java">Object obj = "Metallica";
+if (obj instanceof String s) {  // cast automático: s ya es String
+    System.out.println(s.length());  // → 9
+}</code></pre>
+    </div>
+  </div>
+
+  <h3>Switch Expression (Java 14+)</h3>
+  <pre><code class="language-java">// Switch clásico — propenso a olvidar break
+String tipo;
+switch (role) {
+    case "ADMIN": tipo = "Administrador"; break;
+    case "USER":  tipo = "Usuario"; break;
+    default:      tipo = "Invitado"; break;
+}
+
+// Switch Expression — más limpio y seguro
+String tipo = switch (role) {
+    case "ADMIN" -> "Administrador";  // no break necesario
+    case "USER"  -> "Usuario";
+    default      -> "Invitado";
+};
+
+// Switch con lógica en el bloque
+String desc = switch (formedYear) {
+    case null -> "Año desconocido";
+    default -> {
+        if (formedYear < 1970) yield "Pioneros del rock";
+        else if (formedYear < 1990) yield "Era dorada del metal";
+        else yield "Metal moderno";
+    }
+};</code></pre>
+
+  <h3>Sealed classes + Switch (Java 17+) — el patrón más potente</h3>
+  <pre><code class="language-java">// Sealed: defines qué subclases son posibles
+public sealed interface Resultado permits Exito, Error, Pendiente {}
+public record Exito(String datos) implements Resultado {}
+public record Error(String mensaje, int codigo) implements Resultado {}
+public record Pendiente(String jobId) implements Resultado {}
+
+// Switch exhaustivo — el compilador verifica que cubres TODOS los casos
+String mensaje = switch (resultado) {
+    case Exito(var datos)       -> "OK: " + datos;
+    case Error(var msg, var cod) -> "Error " + cod + ": " + msg;
+    case Pendiente(var id)      -> "Procesando: " + id;
+    // Si olvidas un case → error de compilación
+};</code></pre>
+</div>
+
+<!-- ============================================================ J6: COLLECTORS -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="J6">
+    <div class="lbl">Java Moderno · J6</div>
+    <h2>Collectors avanzados — groupingBy, partitioningBy, toMap</h2>
+  </div>
+
+  <h3>groupingBy — agrupar por campo</h3>
+
+  <div class="dt">
+    <div class="dt-box">
+      <div class="dt-lbl">Entrada — lista de artistas</div>
+      <pre><code class="language-java">[Metallica(USA), Iron Maiden(UK),
+ Megadeth(USA), Kreator(DE),
+ Slayer(USA), Accept(DE)]</code></pre>
+    </div>
+    <div class="dt-arrow">→</div>
+    <div class="dt-box">
+      <div class="dt-lbl">Salida — agrupado por país</div>
+      <pre><code class="language-java">{
+  "USA": [Metallica, Megadeth, Slayer],
+  "UK":  [Iron Maiden],
+  "DE":  [Kreator, Accept]
+}</code></pre>
+    </div>
+  </div>
+
+  <pre><code class="language-java">// Agrupar por país
+Map&lt;String, List&lt;Artist&gt;&gt; byCountry = artists.stream()
+    .collect(Collectors.groupingBy(Artist::getCountry));
+
+// Agrupar y contar
+Map&lt;String, Long&gt; countByCountry = artists.stream()
+    .collect(Collectors.groupingBy(
+        Artist::getCountry,        // clasificador
+        Collectors.counting()      // downstream: qué hacer con cada grupo
+    ));
+// → {"USA": 3, "UK": 1, "DE": 2}
+
+// Agrupar y mapear cada grupo a solo los nombres
+Map&lt;String, List&lt;String&gt;&gt; namesByCountry = artists.stream()
+    .collect(Collectors.groupingBy(
+        Artist::getCountry,
+        Collectors.mapping(Artist::getName, Collectors.toList())
+    ));
+// → {"USA": ["Metallica","Megadeth","Slayer"], "UK": ["Iron Maiden"]}
+
+// Agrupación multinivel (agrupar por país, luego por año de formación)
+Map&lt;String, Map&lt;Integer, List&lt;Artist&gt;&gt;&gt; byCountryAndDecade = artists.stream()
+    .collect(Collectors.groupingBy(
+        Artist::getCountry,
+        Collectors.groupingBy(a -> (a.getFormedYear() / 10) * 10)  // 1981 → 1980
+    ));</code></pre>
+
+  <h3>partitioningBy — dividir en dos grupos (true/false)</h3>
+
+  <div class="dt">
+    <div class="dt-box">
+      <div class="dt-lbl">Entrada — números del 1 al 10</div>
+      <pre><code class="language-java">[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]</code></pre>
+    </div>
+    <div class="dt-arrow">→</div>
+    <div class="dt-box">
+      <div class="dt-lbl">Salida — pares vs impares</div>
+      <pre><code class="language-java">{
+  true:  [2, 4, 6, 8, 10],
+  false: [1, 3, 5, 7, 9]
+}</code></pre>
+    </div>
+  </div>
+
+  <pre><code class="language-java">Map&lt;Boolean, List&lt;Integer&gt;&gt; paresImpares = numeros.stream()
+    .collect(Collectors.partitioningBy(n -> n % 2 == 0));
+
+// Artistas activos vs inactivos
+Map&lt;Boolean, List&lt;Artist&gt;&gt; activosInactivos = artists.stream()
+    .collect(Collectors.partitioningBy(a -> a.getStatus() == Artist.Status.ACTIVE));</code></pre>
+
+  <h3>toMap — construir un Map</h3>
+  <pre><code class="language-java">// id → artista (lookup rápido por ID)
+Map&lt;Long, Artist&gt; byId = artists.stream()
+    .collect(Collectors.toMap(Artist::getId, a -> a));
+
+// id → nombre (solo el nombre)
+Map&lt;Long, String&gt; idToName = artists.stream()
+    .collect(Collectors.toMap(Artist::getId, Artist::getName));
+
+// Si puede haber claves duplicadas → merge function
+Map&lt;String, String&gt; countryToName = artists.stream()
+    .collect(Collectors.toMap(
+        Artist::getCountry,
+        Artist::getName,
+        (existing, newVal) -> existing + ", " + newVal  // qué hacer si la clave ya existe
+    ));</code></pre>
+
+  <h3>summarizingInt — estadísticas en una pasada</h3>
+  <pre><code class="language-java">IntSummaryStatistics stats = artists.stream()
+    .filter(a -> a.getFormedYear() != null)
+    .collect(Collectors.summarizingInt(Artist::getFormedYear));
+
+System.out.println("Más antiguo: " + stats.getMin());   // 1968
+System.out.println("Más reciente: " + stats.getMax());  // 2005
+System.out.println("Promedio: " + stats.getAverage());  // 1984.5
+System.out.println("Total: " + stats.getCount());       // 10</code></pre>
+</div>
+
+<!-- ============================================================ J7: COMPARATORS -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="J7">
+    <div class="lbl">Java Moderno · J7</div>
+    <h2>Comparators y ordenación avanzada</h2>
+  </div>
+
+  <pre><code class="language-java">// Ordenación básica por campo
+List&lt;Artist&gt; sorted = artists.stream()
+    .sorted(Comparator.comparing(Artist::getName))
+    .toList();
+
+// Orden inverso
+artists.stream()
+    .sorted(Comparator.comparing(Artist::getFormedYear).reversed())
+    .toList();
+
+// null-safe: nulls al final
+artists.stream()
+    .sorted(Comparator.comparing(Artist::getFormedYear,
+            Comparator.nullsLast(Integer::compareTo)))
+    .toList();
+
+// Múltiples criterios encadenados
+artists.stream()
+    .sorted(Comparator
+        .comparing(Artist::getCountry)              // primero por país (A→Z)
+        .thenComparing(Artist::getFormedYear)        // luego por año de formación
+        .thenComparing(Artist::getName))             // luego por nombre
+    .toList();
+
+// Comparator personalizado sin lambda (más legible en algunos casos)
+artists.sort(Comparator.comparingInt((Artist a) ->
+    a.getAlbums() != null ? a.getAlbums().size() : 0).reversed());
+
+// Min/Max sin sort
+Artist oldest = artists.stream()
+    .filter(a -> a.getFormedYear() != null)
+    .min(Comparator.comparing(Artist::getFormedYear))
+    .orElseThrow(() -> new RuntimeException("No hay artistas"));</code></pre>
+</div>
+
+<!-- ============================================================ J8: STRING MODERNO -->
+<div class="wrap pb">
+  <div class="mhdr" data-n="J8">
+    <div class="lbl">Java Moderno · J8 (Java 11–15)</div>
+    <h2>String moderno — Text Blocks, formatted, strip y más</h2>
+  </div>
+
+  <h3>Text Blocks (Java 15+) — strings multilínea legibles</h3>
+  <div class="ba">
+    <div class="ba-box before">
+      <div class="ba-lbl">❌ Antes — concatenación horrible</div>
+      <pre><code class="language-java">String json = "{\n" +
+    "  \"name\": \"Metallica\",\n" +
+    "  \"country\": \"USA\"\n" +
+    "}";</code></pre>
+    </div>
+    <div class="ba-box after">
+      <div class="ba-lbl">✅ Java 15+ — text block</div>
+      <pre><code class="language-java">String json = """
+    {
+      "name": "Metallica",
+      "country": "USA"
+    }
+    """;</code></pre>
+    </div>
+  </div>
+
+  <pre><code class="language-java">// Muy útil en tests para escribir JSON de prueba:
+String requestBody = """
+    {
+      "name": "Pantera",
+      "country": "USA",
+      "formedYear": 1981
+    }
+    """;
+
+// O queries SQL en repositorios:
+String query = """
+    SELECT a FROM Artist a
+    LEFT JOIN FETCH a.albums
+    WHERE a.country = :country
+    ORDER BY a.name ASC
+    """;</code></pre>
+
+  <h3>Nuevos métodos de String (Java 11+)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Método</th><th>Qué hace</th><th>Ejemplo</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td><code>isBlank()</code></td><td>¿Vacío o solo espacios?</td><td><code>"  ".isBlank()</code></td><td><code>true</code></td></tr>
+      <tr><td><code>strip()</code></td><td>Como trim() pero Unicode-aware</td><td><code>"  Hola  ".strip()</code></td><td><code>"Hola"</code></td></tr>
+      <tr><td><code>stripLeading()</code></td><td>Solo espacios al principio</td><td><code>"  Hola  ".stripLeading()</code></td><td><code>"Hola  "</code></td></tr>
+      <tr><td><code>stripTrailing()</code></td><td>Solo espacios al final</td><td><code>"  Hola  ".stripTrailing()</code></td><td><code>"  Hola"</code></td></tr>
+      <tr><td><code>repeat(n)</code></td><td>Repite el string n veces</td><td><code>"ab".repeat(3)</code></td><td><code>"ababab"</code></td></tr>
+      <tr><td><code>lines()</code></td><td>Split por saltos de línea → Stream</td><td><code>"a\nb\nc".lines()</code></td><td><code>Stream["a","b","c"]</code></td></tr>
+      <tr><td><code>formatted(args)</code></td><td>Como String.format pero como método</td><td><code>"Hola %s".formatted("mundo")</code></td><td><code>"Hola mundo"</code></td></tr>
+      <tr><td><code>indent(n)</code></td><td>Añade n espacios a cada línea</td><td><code>"hola\nmundo".indent(2)</code></td><td><code>"  hola\n  mundo"</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <pre><code class="language-java">// Uso práctico en validaciones de servicio
+if (name == null || name.isBlank()) {
+    throw new IllegalArgumentException("El nombre no puede estar vacío");
+}
+name = name.strip().toLowerCase();
+
+// Formatear mensajes de error con formatted()
+throw new ResourceNotFoundException("Artista con id=%d no encontrado".formatted(id));
+
+// Procesar texto multilínea
+String csvData = "Metallica,USA,1981\nIron Maiden,UK,1975\nMegadeth,USA,1983";
+List&lt;Artist&gt; artists = csvData.lines()
+    .map(line -> line.split(","))
+    .map(parts -> Artist.builder()
+        .name(parts[0].strip())
+        .country(parts[1].strip())
+        .formedYear(Integer.parseInt(parts[2].strip()))
+        .build())
+    .toList();</code></pre>
+</div>
+
+<!-- ============================================================ CHEATSHEETS -->
+<div class="wrap pb">
+  <div class="sdiv">Cheatsheets de Referencia Rápida</div>
+
+  <h2>CS1 — Anotaciones JPA</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Anotación</th><th>Nivel</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><code>@Entity</code></td><td>Clase</td><td>Esta clase es una tabla en la BD</td></tr>
+      <tr><td><code>@Table(name="...")</code></td><td>Clase</td><td>Nombre de la tabla + constraints</td></tr>
+      <tr><td><code>@Id</code></td><td>Campo</td><td>Clave primaria</td></tr>
+      <tr><td><code>@GeneratedValue(IDENTITY)</code></td><td>Campo</td><td>Autoincremento de BD</td></tr>
+      <tr><td><code>@GeneratedValue(UUID)</code></td><td>Campo</td><td>UUID generado automáticamente</td></tr>
+      <tr><td><code>@Column(nullable=false)</code></td><td>Campo</td><td>NOT NULL en SQL</td></tr>
+      <tr><td><code>@Column(unique=true)</code></td><td>Campo</td><td>UNIQUE constraint</td></tr>
+      <tr><td><code>@Column(length=N)</code></td><td>Campo</td><td>VARCHAR(N)</td></tr>
+      <tr><td><code>@Column(columnDefinition="TEXT")</code></td><td>Campo</td><td>SQL literal para el tipo</td></tr>
+      <tr><td><code>@Enumerated(EnumType.STRING)</code></td><td>Campo</td><td>Guarda texto del enum, no número</td></tr>
+      <tr><td><code>@Transient</code></td><td>Campo</td><td>No se persiste en la BD</td></tr>
+      <tr><td><code>@ManyToOne(fetch=LAZY)</code></td><td>Campo</td><td>FK en esta tabla, carga perezosa</td></tr>
+      <tr><td><code>@JoinColumn(name="...")</code></td><td>Campo</td><td>Nombre de la columna FK</td></tr>
+      <tr><td><code>@OneToMany(mappedBy="...")</code></td><td>Campo</td><td>Lado inverso de la relación</td></tr>
+      <tr><td><code>@OneToOne</code></td><td>Campo</td><td>Relación 1 a 1</td></tr>
+      <tr><td><code>@ManyToMany</code></td><td>Campo</td><td>Relación N a N</td></tr>
+      <tr><td><code>@JoinTable</code></td><td>Campo</td><td>Define la tabla intermedia de N a N</td></tr>
+      <tr><td><code>cascade = ALL</code></td><td>Atributo</td><td>Propaga todas las operaciones</td></tr>
+      <tr><td><code>orphanRemoval = true</code></td><td>Atributo</td><td>Borra huérfanos de la BD</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="wrap pb">
+  <h2>CS2 — Relaciones JPA — Comparativa</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo</th><th>Ejemplo real</th><th>FK en</th><th>mappedBy en</th><th>Tabla extra</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge bb">@ManyToOne</span></td><td>Album → Artist</td><td>albums.artist_id</td><td>No aplica</td><td>No</td></tr>
+      <tr><td><span class="badge bp">@OneToMany</span></td><td>Artist → Albums</td><td>albums.artist_id</td><td>Artist (mappedBy="artist")</td><td>No</td></tr>
+      <tr><td><span class="badge bg">@OneToOne</span></td><td>Artist → Profile</td><td>artist_profiles.artist_id</td><td>Artist (mappedBy="artist")</td><td>No</td></tr>
+      <tr><td><span class="badge bw">@ManyToMany</span></td><td>Song ↔ Genre</td><td>Ninguna</td><td>Genre (mappedBy="genres")</td><td>song_genres</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>CS3 — Query Methods Keywords</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Keyword</th><th>SQL generado</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><code>findBy</code></td><td><code>WHERE x = ?</code></td><td><code>findByName(String name)</code></td></tr>
+      <tr><td><code>And / Or</code></td><td><code>AND / OR</code></td><td><code>findByNameAndCountry(..)</code></td></tr>
+      <tr><td><code>Containing</code></td><td><code>LIKE '%?%'</code></td><td><code>findByNameContaining(..)</code></td></tr>
+      <tr><td><code>IgnoreCase</code></td><td><code>UPPER(x)=UPPER(?)</code></td><td><code>findByNameIgnoreCase(..)</code></td></tr>
+      <tr><td><code>Between</code></td><td><code>BETWEEN ? AND ?</code></td><td><code>findByYearBetween(from,to)</code></td></tr>
+      <tr><td><code>LessThan / GreaterThan</code></td><td><code>&lt; / &gt;</code></td><td><code>findByYearLessThan(year)</code></td></tr>
+      <tr><td><code>In</code></td><td><code>IN (?,...)</code></td><td><code>findByCountryIn(List)</code></td></tr>
+      <tr><td><code>IsNull / IsNotNull</code></td><td><code>IS NULL / IS NOT NULL</code></td><td><code>findByEmailIsNull()</code></td></tr>
+      <tr><td><code>OrderBy...Asc/Desc</code></td><td><code>ORDER BY x ASC/DESC</code></td><td><code>findByCountryOrderByNameAsc(..)</code></td></tr>
+      <tr><td><code>existsBy</code></td><td><code>SELECT EXISTS(...)</code></td><td><code>existsByName(..)</code></td></tr>
+      <tr><td><code>countBy</code></td><td><code>SELECT COUNT(*) WHERE...</code></td><td><code>countByCountry(..)</code></td></tr>
+      <tr><td><code>deleteBy</code></td><td><code>DELETE WHERE...</code></td><td><code>deleteByStatus(..)</code></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>CS4 — HTTP Codes + Anotaciones REST</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Código</th><th>Nombre</th><th>Cuándo devolver</th><th>Anotación Spring</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge bg">200</span></td><td>OK</td><td>GET exitoso, PUT exitoso</td><td><code>ResponseEntity.ok(body)</code></td></tr>
+      <tr><td><span class="badge bg">201</span></td><td>Created</td><td>POST que crea un recurso</td><td><code>ResponseEntity.status(201).body(..)</code></td></tr>
+      <tr><td><span class="badge bg">204</span></td><td>No Content</td><td>DELETE exitoso, sin respuesta</td><td><code>ResponseEntity.noContent().build()</code></td></tr>
+      <tr><td><span class="badge bw">400</span></td><td>Bad Request</td><td>Datos inválidos, validación fallida</td><td><code>ResponseEntity.badRequest().body(..)</code></td></tr>
+      <tr><td><span class="badge bw">401</span></td><td>Unauthorized</td><td>Sin token o token inválido</td><td>Spring Security lo gestiona</td></tr>
+      <tr><td><span class="badge bw">403</span></td><td>Forbidden</td><td>Token válido pero sin permiso</td><td>Spring Security lo gestiona</td></tr>
+      <tr><td><span class="badge bw">404</span></td><td>Not Found</td><td>Recurso no encontrado</td><td><code>ResponseEntity.notFound().build()</code></td></tr>
+      <tr><td><span class="badge bw">409</span></td><td>Conflict</td><td>Recurso ya existe (duplicate)</td><td><code>ResponseEntity.status(409).body(..)</code></td></tr>
+      <tr><td><span class="badge br">500</span></td><td>Internal Server Error</td><td>Error inesperado del servidor</td><td>@RestControllerAdvice lo captura</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="wrap pb">
+  <h2>CS5 — Stream Operations Quick Reference</h2>
+  <div class="cs">
+    <div class="csg">
+      <div class="csi">
+        <div class="ck">filter(Predicate)</div>
+        <div class="cv">Mantiene solo los que devuelven true<br><code>stream().filter(x -> x > 5)</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">map(Function)</div>
+        <div class="cv">Transforma cada elemento a otro tipo<br><code>stream().map(String::toUpperCase)</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">flatMap(Function)</div>
+        <div class="cv">Aplana Stream de Streams<br><code>stream().flatMap(a -> a.getItems().stream())</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">sorted(Comparator)</div>
+        <div class="cv">Ordena los elementos<br><code>stream().sorted(Comparator.comparing(..)</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">distinct()</div>
+        <div class="cv">Elimina duplicados<br><code>stream().distinct()</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">limit(n) / skip(n)</div>
+        <div class="cv">Tomar N / saltar N primeros<br><code>stream().skip(10).limit(10)</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">collect(Collector)</div>
+        <div class="cv">Terminal: recoge resultados<br><code>.collect(toList() / toSet() / toMap())</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">reduce(identity, accumulator)</div>
+        <div class="cv">Combina todos en uno<br><code>.reduce(0, Integer::sum)</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">count() / sum() / avg()</div>
+        <div class="cv">Terminales numéricas<br><code>.mapToInt(..)).sum()</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">findFirst() / findAny()</div>
+        <div class="cv">Primer elemento → Optional<br><code>.filter(..).findFirst()</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">anyMatch / allMatch / noneMatch</div>
+        <div class="cv">¿Alguno/Todos/Ninguno cumple? → boolean<br><code>.anyMatch(x -> x > 0)</code></div>
+      </div>
+      <div class="csi">
+        <div class="ck">groupingBy(Function)</div>
+        <div class="cv">Agrupa en Map&lt;K, List&lt;V&gt;&gt;<br><code>.collect(groupingBy(Artist::getCountry))</code></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>CS6 — Stack Completo Visual</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Capa</th><th>Clase</th><th>Anotación</th><th>Responsabilidad</th></tr></thead>
+    <tbody>
+      <tr><td>HTTP</td><td>ArtistController</td><td><code>@RestController</code></td><td>Recibir requests, devolver responses JSON</td></tr>
+      <tr><td>Negocio</td><td>ArtistService</td><td><code>@Service</code></td><td>Lógica de negocio, reglas, validaciones</td></tr>
+      <tr><td>Datos</td><td>ArtistRepository</td><td><code>@Repository</code></td><td>Queries, CRUD, acceso a BD</td></tr>
+      <tr><td>Modelo</td><td>Artist</td><td><code>@Entity</code></td><td>Mapeo objeto-tabla, relaciones</td></tr>
+      <tr><td>Transferencia</td><td>ArtistDTO</td><td>(ninguna)</td><td>Datos que van/vienen de la API</td></tr>
+      <tr><td>Errores</td><td>GlobalExceptionHandler</td><td><code>@RestControllerAdvice</code></td><td>Capturar excepciones, respuestas de error</td></tr>
+      <tr><td>Seguridad</td><td>SecurityConfig + JwtFilter</td><td><code>@Configuration</code></td><td>Autenticación JWT, autorización por roles</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Comandos de arranque</h3>
+  <pre><code class="language-bash"># Instalar dependencias + compilar
+./mvnw clean install
+
+# Arrancar con H2 en memoria
+./mvnw spring-boot:run
+
+# Arrancar con perfil PostgreSQL
+./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres
+
+# Solo tests
+./mvnw test
+
+# Empaquetar JAR ejecutable
+./mvnw clean package -DskipTests
+
+# Ejecutar el JAR
+java -jar target/spring-course-0.0.1-SNAPSHOT.jar</code></pre>
+</div>
+
+<!-- FINAL PAGE -->
+<div class="wrap pb" style="text-align:center;padding:80px 0;">
+  <div style="font-size:64px;margin-bottom:24px;">🎸</div>
+  <h2 style="font-size:32px;color:var(--p);margin-bottom:16px;">¡A programar!</h2>
+  <p style="color:var(--gr);font-size:15px;max-width:500px;margin:0 auto 32px;">
+    El proyecto completo está en<br>
+    <code style="font-size:13px;">C:\Users\carlosPC\spring-boot-course</code>
+  </p>
+  <div style="display:inline-flex;flex-direction:column;gap:12px;text-align:left;background:var(--lt);padding:24px 32px;border-radius:14px;border:1px solid var(--bd);">
+    <div><strong>Arrancar:</strong> <code>./mvnw spring-boot:run</code></div>
+    <div><strong>H2 Console:</strong> <code>http://localhost:8080/h2-console</code></div>
+    <div><strong>Login admin:</strong> <code>admin / password123</code></div>
+    <div><strong>Login user:</strong> <code>user / password123</code></div>
+    <div><strong>Tests:</strong> <code>./mvnw test</code></div>
+  </div>
+</div>
+</body>
+</html>
